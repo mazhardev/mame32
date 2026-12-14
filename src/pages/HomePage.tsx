@@ -46,7 +46,7 @@ const HomeCollections = lazy(() => import('@/components/HomeCollections'));
 export default function HomePage() {
   const recent = useRecentGames();
   const featured = useMemo(() => getFeaturedGames(10), []);
-  const newest = useMemo(() => getNewGames(6), []);
+  const newest = useMemo(() => getNewGames(8), []);
   const counts = useMemo(() => countByCategory(), []);
   const challenge = useMemo(() => getTodaysChallenge(), []);
 

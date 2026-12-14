@@ -31,7 +31,7 @@ import {
   relatedCollections,
   type CollectionMeta,
 } from '../src/data/collections';
-import { getRelatedGames } from '../src/data/gameCatalog';
+import { getNewGames, getRelatedGames } from '../src/data/gameCatalog';
 import { parseLinks, plainText } from '../src/seo/links';
 import type { GameDefinition } from '../src/types';
 import {
@@ -344,6 +344,7 @@ pages.push({
   title: homeTitle(),
   description: site.description,
   body: `<section class="hero"><h1>${esc(site.heroTitle)}</h1><p>${esc(site.description)}</p><p><a class="btn btn-primary btn-lg" href="/games/">Browse ${games.length} free games</a></p></section>
+<section><h2>New games</h2><ul>${getNewGames(10).map(gameLink).join('')}</ul></section>
 <section><h2>Play free online games</h2><ul>${games.map(gameLink).join('')}</ul></section>
 <section><h2>Game categories</h2><ul>${CATEGORIES.filter((c) => playableIn(c.id).length > 0)
     .map(

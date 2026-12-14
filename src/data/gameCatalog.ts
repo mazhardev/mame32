@@ -302,8 +302,28 @@ export function getFeaturedGames(limit = 8): GameDefinition[] {
   return [...featured, ...rest].slice(0, limit);
 }
 
+/**
+ * The most recently added games, newest first. Put a new game's id at the
+ * top. The registry is sorted by title, so it can't tell which games are new.
+ */
+export const NEWEST_GAME_IDS = [
+  'smash-lab',
+  'hue-hide',
+  'flop-fighters',
+  'brain-twist',
+  'crowd-surge',
+  'night-swarm',
+  'rope-rush',
+  'pixel-pour',
+  'trap-trek',
+  'hungry-hole',
+];
+
 export function getNewGames(limit = 8): GameDefinition[] {
-  return GAME_REGISTRY.slice(-limit).reverse();
+  const byId = new Map(GAME_REGISTRY.map((g) => [g.id, g]));
+  return NEWEST_GAME_IDS.map((id) => byId.get(id))
+    .filter((g): g is GameDefinition => !!g)
+    .slice(0, limit);
 }
 
 export const TOTAL_PLANNED = ALL_GAMES.length;
