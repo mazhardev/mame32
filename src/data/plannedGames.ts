@@ -75,6 +75,7 @@ const ARCADE: Row[] = [
   ['hungry-hole', 'Hungry Hole', 'easy', '🕳️', 'hole eat grow io bots city'],
   ['trap-trek', 'Trap Trek', 'medium', '🪤', 'platformer troll trap tricky levels'],
   ['rope-rush', 'Rope Rush', 'medium', '🪢', 'rope swing one-button endless physics'],
+  ['crowd-surge', 'Crowd Surge', 'easy', '🏃', 'crowd runner math gates army levels'],
   ['lane-rush', 'Lane Rush', 'medium', '🏃', 'runner endless swipe trains coins'],
   ['neon-serpents', 'Neon Serpents', 'medium', '🐍', 'snake arena grow neon io'],
 ];
