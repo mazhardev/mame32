@@ -299,6 +299,7 @@ const EDUCATIONAL: Row[] = [
 
 const CASUAL: Row[] = [
   ['hue-hide', 'Hue Hide', 'easy', '🎨', 'hide and seek colour camouflage stealth levels'],
+  ['smash-lab', 'Smash Lab', 'easy', '💥', 'destruction physics sandbox bombs towers'],
   ['jumping-ball', 'Jumping Ball', 'easy', '🏀', 'timing jump endless'],
   ['falling-ball', 'Falling Ball', 'medium', '⚽', 'falling dodge endless'],
   ['stack-blocks', 'Stack Blocks', 'easy', '🧱', 'timing stacking'],
