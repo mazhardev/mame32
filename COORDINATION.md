@@ -453,3 +453,17 @@ last batch covers the sports, strategy/simulation and creative categories.
   that every AI move is legal and that every game finishes.
 - Shared kits gained `_shared/idle/balanceBot.ts`, and the golf and rally kits
   were extended. Existing callers are unchanged.
+
+## Claude update — ten new games (2026-12-14)
+
+At the user's request Claude added ten original games in popular styles the
+site was missing: Hungry Hole, Trap Trek, Pixel Pour, Rope Rush, Night Swarm,
+Crowd Surge, Brain Twist, Flop Fighters, Hue Hide and Smash Lab.
+
+- Each lives in `src/games/<id>/` with its own rules, drawing, tests and a
+  catalog row in `src/data/plannedGames.ts`.
+- Opponents and seekers are local bots; there is no server.
+- Every game ships a scripted test player that must clear or win on the
+  difficulties its test names, so balance regressions fail CI.
+- `_shared/arcade/fakeCtx.ts` is a shared stand-in canvas for render tests.
+- Flop Fighters and Smash Lab use planck.js, like Slingshot Siege.
