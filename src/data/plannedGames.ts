@@ -203,6 +203,7 @@ const CARD: Row[] = [
 ];
 
 const SPORTS: Row[] = [
+  ['big-head-kick', 'Big Head Kick', 'medium', '⚽', 'football, 1v1, big head'],
   ['basketball-shot', 'Basketball Shot', 'easy', '🏀', 'aim power timing featured'],
   ['penalty-shootout', 'Penalty Shootout', 'medium', '⚽', 'aim keeper football featured'],
   ['soccer-free-kick', 'Soccer Free Kick', 'medium', '🥅', 'aim curve football'],
