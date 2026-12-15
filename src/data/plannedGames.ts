@@ -35,6 +35,7 @@ function planned(category: GameCategory, rows: Row[]): GameDefinition[] {
 }
 
 const ARCADE: Row[] = [
+  ['beat-tiles', 'Beat Tiles', 'medium', '🎹', 'music, rhythm, tap'],
   ['freeze-run', 'Freeze Run', 'easy', '🦉', 'red light green light, reflex, one button'],
   ['snake', 'Snake', 'easy', '🐍', 'classic reflex retro featured'],
   ['block-drop', 'Block Drop', 'medium', '🧱', 'classic falling-blocks retro featured'],

@@ -22,7 +22,12 @@ export type SoundName =
   | 'pad0'
   | 'pad1'
   | 'pad2'
-  | 'pad3';
+  | 'pad3'
+  | NoteName;
+
+/** Fourteen melody notes (C major, C4 to B5) for music games. */
+export type NoteName = `note${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13}`;
+export const NOTE_FREQS = [262, 294, 330, 349, 392, 440, 494, 523, 587, 659, 698, 784, 880, 988];
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -161,7 +166,17 @@ function playNoise(duration: number, gainValue = 0.15, filterFreq = 1200, delay 
 }
 
 /** All effects are synthesised at runtime — no audio files are shipped. */
+function note(freq: number) {
+  return () => {
+    playTone({ type: 'triangle', freq, duration: 0.34, gain: 0.15 });
+    playTone({ type: 'sine', freq: freq * 2, duration: 0.18, gain: 0.04 });
+  };
+}
+
+const NOTE_RECIPES = Object.fromEntries(NOTE_FREQS.map((f, i) => [`note${i}`, note(f)])) as Record<NoteName, () => void>;
+
 const RECIPES: Record<SoundName, () => void> = {
+  ...NOTE_RECIPES,
   click: () => playTone({ type: 'square', freq: 620, duration: 0.05, gain: 0.08 }),
   select: () => playTone({ type: 'triangle', freq: 880, freqEnd: 1120, duration: 0.09, gain: 0.1 }),
   blip: () => playTone({ type: 'square', freq: 440, duration: 0.06, gain: 0.09 }),
