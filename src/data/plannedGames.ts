@@ -240,6 +240,7 @@ const RACING: Row[] = [
 ];
 
 const ACTION: Row[] = [
+  ['peak-grind', 'Peak Grind', 'hard', '🏔️', 'climbing, rage game, physics'],
   ['dig-and-build', 'Dig and Build', 'medium', '⛏️', 'dig, build, survival'],
   ['night-swarm', 'Night Swarm', 'medium', '🌙', 'survivor horde auto-fire upgrades level-up'],
   ['flop-fighters', 'Flop Fighters', 'easy', '🤸', 'ragdoll fighting physics brawl versus bot funny'],
