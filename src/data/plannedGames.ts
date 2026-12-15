@@ -81,6 +81,7 @@ const ARCADE: Row[] = [
 ];
 
 const PUZZLE: Row[] = [
+  ['knot-undo', 'Knot Undo', 'medium', '🪢', 'untangle, ropes, relaxing'],
   ['locked-room', 'Locked Room', 'medium', '🗝️', 'escape room, clues, codes'],
   ['shield-sketch', 'Shield Sketch', 'easy', '🐶', 'draw to save, drawing puzzle, bees'],
   ['pin-drop-rescue', 'Pin Drop Rescue', 'medium', '📌', 'pull pin physics lava water gold logic levels'],
