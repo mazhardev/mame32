@@ -248,6 +248,7 @@ const RACING: Row[] = [
 ];
 
 const ACTION: Row[] = [
+  ['patang-fight', 'Patang Fight', 'medium', '🪁', 'kite fighting, basant, timing'],
   ['charge-climb', 'Charge Climb', 'hard', '🧊', 'jump, charge jump, tower'],
   ['peak-grind', 'Peak Grind', 'hard', '🏔️', 'climbing, rage game, physics'],
   ['dig-and-build', 'Dig and Build', 'medium', '⛏️', 'dig, build, survival'],
