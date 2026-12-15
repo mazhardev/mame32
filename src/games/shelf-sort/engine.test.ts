@@ -67,7 +67,7 @@ describe('shelf sort', () => {
     expect(move(s, 2, 0, 2, 1)).toBe(false);
   });
 
-  it('running out of time or space ends the run', () => {
+  it('running out of time ends the run', () => {
     const s = ready();
     runSteps(update, s, s.timeMax + 1);
     expect(s.cause).toMatch(/Time/);
@@ -75,9 +75,7 @@ describe('shelf sort', () => {
     t.shelves = [[[1, 2, 3]], [[2, 3, -1]], [[3, 1, 2]]];
     expect(move(t, 1, 0, 1, 2)).toBe(false);
     expect(move(t, 0, 0, 1, 2)).toBe(true);
-    expect(t.over).toBe(true);
-    expect(t.cause).toMatch(/space/);
-    expect(remaining(t.shelves)).toBeGreaterThan(0);
+    expect(remaining(t.shelves)).toBe(9);
   });
 
   it('a careful player clears every level on every difficulty', () => {

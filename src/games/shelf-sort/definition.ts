@@ -8,7 +8,7 @@ export const game = defineGame({
   icon: '🛒',
   tags: ['goods sort', 'shelves', 'match 3', 'shop', 'timer', 'sorting', 'levels'],
   short: 'Move snacks between shop shelves until three of a kind sit together and clear, before the clock runs out.',
-  full: 'Shelf Sort is a shop sorting puzzle against the clock. Each shelf holds three items at the front, with more stock waiting behind. Tap an item and then a shelf with a gap to move it there. When three matching items share a shelf front, they clear away, and once a shelf front is empty the row behind slides forward. Clear every item before time runs out, and chain clears quickly for a combo bonus. If every shelf is full with nothing left to match, the run ends. Fifteen levels add shelves and deeper stock. More sorting fun: [Trio Tiles](game:trio-tiles) and [Water Sort](game:water-sort), or browse [logic puzzles](hub:logic-puzzles).',
+  full: 'Shelf Sort is a shop sorting puzzle against the clock. Each shelf holds three items at the front, with more stock waiting behind. Tap an item and then a shelf with a gap to move it there. When three matching items share a shelf front, they clear away, and once a shelf front is empty the row behind slides forward. Clear every item before time runs out, and chain clears quickly for a combo bonus. Fifteen levels add shelves and deeper stock. More sorting fun: [Trio Tiles](game:trio-tiles) and [Water Sort](game:water-sort), or browse [logic puzzles](hub:logic-puzzles).',
   minutes: 10,
   hasLevels: true,
   controls: {
@@ -22,7 +22,7 @@ export const game = defineGame({
       'Tap a shelf with an empty spot to put it there.',
       'Three matching items on one shelf front clear away.',
       'When a shelf front is empty, the row behind moves forward. Faded items show what is waiting.',
-      'The level fails if time runs out or every shelf front is full with no match.',
+      'If time runs out, the run ends.',
     ],
     scoring: 'Each set of three earns 30 points or more when you chain sets quickly. A cleared level adds 100 plus 2 points for each second left.',
     difficultyNotes: 'Easy gives the most time. Hard gives the least.',

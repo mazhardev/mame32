@@ -264,7 +264,7 @@ export function move(s: State, a: number, i: number, b: number, j: number): bool
     s.score += 100 + Math.floor(s.timeLeft) * 2;
     if (s.timeLeft > s.timeMax / 2) s.fast++;
     nextLevel(s, LEVEL_COUNT, loadLevel);
-  } else if (!s.shelves.some((sh) => sh[0].includes(-1))) loseRun(s, 'No space left on the shelves');
+  }
   return true;
 }
 
