@@ -467,3 +467,23 @@ Crowd Surge, Brain Twist, Flop Fighters, Hue Hide and Smash Lab.
   difficulties its test names, so balance regressions fail CI.
 - `_shared/arcade/fakeCtx.ts` is a shared stand-in canvas for render tests.
 - Flop Fighters and Smash Lab use planck.js, like Slingshot Siege.
+
+## Claude update — thirty more games (2026-12-15)
+
+At the user's request Claude added thirty more original games in popular
+styles: Bolt Out, Sand Slide, Bus Board, Hand Rush, Trio Tiles, Shelf Sort,
+Pin Drop Rescue, Shield Sketch, Merge Legion, Locked Room, Dig and Build,
+Peak Grind, Charge Climb, Knot Undo, Line Logic, Wobble Race, Freeze Run,
+Beat Tiles, Card Crawl, Critter Clash, Big Head Kick, Car Ball, Patang Fight,
+Kabaddi Raid, Shuttle Smash, Beach Volley, Sumo Shove, Rope Tug, Deep Hook
+and Crash Derby.
+
+- Same layout as the last ten: `src/games/<id>/` with engine, drawing, spec,
+  tests and a catalog row; a scripted test player must win in each test.
+- Sumo Shove and Rope Tug start on a mode screen: vs computer or two players
+  on one device (Blue on A / left half, Red on L / right half).
+- `src/services/audio.ts` gained `note0`–`note13` sound names for Beat Tiles.
+  Its songs are traditional tunes or written for the site.
+- Share images for all thirty are in `public/og/games/`, made with Pillow
+  because Chromium is not installed here; `npm run og-images -- --force`
+  would redraw them in the usual style.
