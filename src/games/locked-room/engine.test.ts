@@ -40,7 +40,7 @@ describe('locked room', () => {
   });
 
   it('every code is written in a clue of the same room or worked out from one', () => {
-    const worked: Record<string, string> = { '415': '4 and 15', '155': '180', '183': '3', '2025': '2024', '314': '3' };
+    const worked: Record<string, string> = { '415': '4 and 15', '275': '2 seeds', '155': '180', '183': '3', '2025': '2024', '314': '3' };
     for (const r of ROOMS) {
       const notes = r.objects.map((o) => o.note ?? '').join(' ');
       for (const o of r.objects) if (o.code) expect(notes.includes(o.code) || notes.includes(worked[o.code] ?? '###'), o.code).toBe(true);
@@ -105,7 +105,7 @@ describe('locked room', () => {
     const spec = makeSpec(() => 0);
     const ctx = fakeCtx();
     for (let i = 0; i < LEVEL_COUNT; i++) {
-      const s = spec.create('normal', rng('d'), i);
+      const s = create('normal', rng('d'), i);
       render(ctx, s);
       s.bannerT = 0;
       for (const o of room(s).objects) {
