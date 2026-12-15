@@ -326,6 +326,7 @@ const EDUCATIONAL: Row[] = [
 ];
 
 const CASUAL: Row[] = [
+  ['deep-hook', 'Deep Hook', 'easy', '🎣', 'fishing, upgrades, casual'],
   ['hue-hide', 'Hue Hide', 'easy', '🎨', 'hide and seek colour camouflage stealth levels'],
   ['smash-lab', 'Smash Lab', 'easy', '💥', 'destruction physics sandbox bombs towers'],
   ['jumping-ball', 'Jumping Ball', 'easy', '🏀', 'timing jump endless'],
