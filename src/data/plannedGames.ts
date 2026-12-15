@@ -81,6 +81,7 @@ const ARCADE: Row[] = [
 ];
 
 const PUZZLE: Row[] = [
+  ['bus-board', 'Bus Board', 'easy', '🚌', 'bus passengers colour sort crowd levels relaxing'],
   ['sand-slide', 'Sand Slide', 'medium', '⏳', 'falling sand blocks colour lines physics levels'],
   ['bolt-out', 'Bolt Out', 'easy', '🔩', 'screw bolts unscrew sort colour levels relaxing'],
   ['pixel-pour', 'Pixel Pour', 'medium', '🎨', 'color pixel paint conveyor sort levels'],
