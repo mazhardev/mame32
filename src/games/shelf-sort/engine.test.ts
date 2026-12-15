@@ -75,7 +75,8 @@ describe('shelf sort', () => {
     t.shelves = [[[1, 2, 3]], [[2, 3, -1]], [[3, 1, 2]]];
     expect(move(t, 1, 0, 1, 2)).toBe(false);
     expect(move(t, 0, 0, 1, 2)).toBe(true);
-    expect(remaining(t.shelves)).toBe(9);
+    expect(remaining(t.shelves)).toBe(8);
+    expect(t.over).toBe(false);
   });
 
   it('a careful player clears every level on every difficulty', () => {
