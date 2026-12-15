@@ -203,6 +203,7 @@ const CARD: Row[] = [
 ];
 
 const SPORTS: Row[] = [
+  ['kabaddi-raid', 'Kabaddi Raid', 'medium', '🤼', 'kabaddi, raid, tag'],
   ['car-ball', 'Car Ball', 'medium', '🚗', 'car football, boost, top down'],
   ['big-head-kick', 'Big Head Kick', 'medium', '⚽', 'football, 1v1, big head'],
   ['basketball-shot', 'Basketball Shot', 'easy', '🏀', 'aim power timing featured'],
