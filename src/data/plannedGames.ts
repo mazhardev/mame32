@@ -35,6 +35,7 @@ function planned(category: GameCategory, rows: Row[]): GameDefinition[] {
 }
 
 const ARCADE: Row[] = [
+  ['sumo-shove', 'Sumo Shove', 'easy', '🍙', 'sumo, one button, 2 player'],
   ['beat-tiles', 'Beat Tiles', 'medium', '🎹', 'music, rhythm, tap'],
   ['freeze-run', 'Freeze Run', 'easy', '🦉', 'red light green light, reflex, one button'],
   ['snake', 'Snake', 'easy', '🐍', 'classic reflex retro featured'],
