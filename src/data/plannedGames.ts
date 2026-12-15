@@ -224,6 +224,7 @@ const SPORTS: Row[] = [
 ];
 
 const RACING: Row[] = [
+  ['wobble-race', 'Wobble Race', 'medium', '🏃', 'race, obstacle course, bots'],
   ['top-down-racing', 'Top Down Car Racing', 'medium', '🏎️', 'laps track featured'],
   ['formula-racing', 'Formula Racing', 'hard', '🏁', 'laps track speed'],
   ['drift-challenge', 'Drift Challenge', 'hard', '💨', 'drift score physics'],
