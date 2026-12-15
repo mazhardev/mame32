@@ -269,6 +269,7 @@ const ACTION: Row[] = [
 ];
 
 const STRATEGY: Row[] = [
+  ['critter-clash', 'Critter Clash', 'medium', '🦔', 'auto battler, animals, team'],
   ['merge-legion', 'Merge Legion', 'medium', '⚔️', 'merge, army, auto battle'],
   ['tower-defense', 'Tower Defense', 'hard', '🗼', 'waves towers strategy featured'],
   ['mini-city-builder', 'Mini City Builder', 'medium', '🏙️', 'building economy save'],
