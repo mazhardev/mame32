@@ -259,6 +259,7 @@ const ACTION: Row[] = [
 ];
 
 const STRATEGY: Row[] = [
+  ['merge-legion', 'Merge Legion', 'medium', '⚔️', 'merge, army, auto battle'],
   ['tower-defense', 'Tower Defense', 'hard', '🗼', 'waves towers strategy featured'],
   ['mini-city-builder', 'Mini City Builder', 'medium', '🏙️', 'building economy save'],
   ['farm-simulator', 'Farm Simulator', 'easy', '🚜', 'crops economy save'],
