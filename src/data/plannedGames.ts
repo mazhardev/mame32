@@ -380,6 +380,7 @@ const CREATIVE: Row[] = [
 ];
 
 const BRAIN: Row[] = [
+  ['make-24', 'Make 24', 'medium', '🧮', '24 game, maths, arithmetic, numbers'],
   ['brain-twist', 'Brain Twist', 'medium', '🧠', 'brain teaser tricky riddle think outside the box'],
   ['simon-memory', 'Simon Memory', 'medium', '🔴', 'memory sequence classic featured'],
   ['memory-sequence', 'Memory Sequence', 'medium', '🔢', 'memory recall span'],
