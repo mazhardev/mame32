@@ -160,6 +160,8 @@ const WORD: Row[] = [
 ];
 
 const BOARD: Row[] = [
+  ['ultimate-tic-tac-toe', 'Ultimate Tic-Tac-Toe', 'medium', '#️⃣', 'tic-tac-toe, nine boards, strategy, two-player'],
+  ['dots-and-boxes', 'Dots and Boxes', 'easy', '🔲', 'pencil and paper, two-player, chains, classic'],
   ['chess', 'Chess', 'hard', '♛', 'strategy ai classic featured'],
   ['checkers', 'Checkers', 'medium', '⚫', 'strategy ai classic'],
   ['tic-tac-toe', 'Tic-Tac-Toe', 'easy', '❌', 'ai two-player classic featured'],
