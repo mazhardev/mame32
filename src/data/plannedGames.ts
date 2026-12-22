@@ -35,6 +35,8 @@ function planned(category: GameCategory, rows: Row[]): GameDefinition[] {
 }
 
 const ARCADE: Row[] = [
+  ['blob-feast', 'Blob Feast', 'easy', '🫧', 'io, grow, eat, blobs, split'],
+  ['stick-bridge', 'Stick Bridge', 'easy', '🌉', 'one button, timing, bridge, endless'],
   ['rope-tug', 'Rope Tug', 'easy', '🪢', 'tug of war, button mash, 2 player'],
   ['sumo-shove', 'Sumo Shove', 'easy', '🍙', 'sumo, one button, 2 player'],
   ['beat-tiles', 'Beat Tiles', 'medium', '🎹', 'music, rhythm, tap'],

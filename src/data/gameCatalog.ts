@@ -307,6 +307,8 @@ export function getFeaturedGames(limit = 8): GameDefinition[] {
  * top. The registry is sorted by title, so it can't tell which games are new.
  */
 export const NEWEST_GAME_IDS = [
+  'blob-feast',
+  'stick-bridge',
   'crash-derby',
   'deep-hook',
   'rope-tug',
