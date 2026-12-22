@@ -216,6 +216,7 @@ const CARD: Row[] = [
 ];
 
 const SPORTS: Row[] = [
+  ['hand-cricket', 'Hand Cricket', 'easy', '🏏', 'cricket, odd or even, fingers, playground'],
   ['beach-volley', 'Beach Volley', 'easy', '🏐', 'volleyball, beach, spike'],
   ['shuttle-smash', 'Shuttle Smash', 'medium', '🏸', 'badminton, smash, racket'],
   ['kabaddi-raid', 'Kabaddi Raid', 'medium', '🤼', 'kabaddi, raid, tag'],
