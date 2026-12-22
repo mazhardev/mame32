@@ -1,0 +1,35 @@
+.cube-canvas {
+  touch-action: none;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 40%, var(--surface-2), var(--surface));
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+}
+
+.cube-faces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cube-btn {
+  min-width: 44px;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.cube-btn.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-contrast);
+}
+
+.cube-btn:hover:not(:disabled) {
+  border-color: var(--brand);
+}
