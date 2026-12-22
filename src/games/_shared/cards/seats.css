@@ -1,0 +1,75 @@
+.seats {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: rgba(0, 0, 0, 0.22);
+  color: #ecfdf5;
+  font-size: 0.85rem;
+  text-align: center;
+  min-width: 0;
+}
+
+button.seat {
+  cursor: default;
+}
+
+button.seat.can {
+  cursor: pointer;
+  border-color: rgba(250, 204, 21, 0.7);
+}
+
+button.seat.can:hover,
+button.seat.can:focus-visible {
+  background: rgba(250, 204, 21, 0.2);
+}
+
+.seat.turn {
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+}
+
+.seat.out {
+  opacity: 0.45;
+}
+
+.seat-name {
+  font-weight: 800;
+}
+
+.seat-backs {
+  display: flex;
+  height: 26px;
+}
+
+.seat-backs i {
+  width: 16px;
+  height: 24px;
+  margin-left: -9px;
+  border-radius: 3px;
+  border: 1.5px solid #e6e8f5;
+  background: repeating-linear-gradient(45deg, #4f46e5 0 3px, #4338ca 3px 6px);
+}
+
+.seat-backs i:first-child {
+  margin-left: 0;
+}
+
+.seat-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.seat-info {
+  font-size: 0.78rem;
+  color: #a7f3d0;
+}

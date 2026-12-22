@@ -189,6 +189,8 @@ const BOARD: Row[] = [
 ];
 
 const CARD: Row[] = [
+  ['cheat-cards', 'Cheat', 'easy', '🤥', 'cards, bluff, party, shedding'],
+  ['go-fish', 'Go Fish', 'easy', '🐟', 'cards, kids, family, books'],
   ['card-crawl', 'Card Crawl', 'hard', '🗡️', 'deckbuilder, dungeon, roguelike'],
   ['hand-rush', 'Hand Rush', 'medium', '🃏', 'poker hands roguelike charms cards score'],
   ['klondike-solitaire', 'Klondike Solitaire', 'medium', '🃏', 'solitaire classic featured'],
