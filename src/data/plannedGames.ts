@@ -160,6 +160,9 @@ const WORD: Row[] = [
 ];
 
 const BOARD: Row[] = [
+  ['liars-dice', "Liar's Dice", 'medium', '🎲', 'dice, bluff, bidding, vs computer'],
+  ['farkle', 'Farkle', 'easy', '🎲', 'dice, push your luck, two-player'],
+  ['yacht-dice', 'Yacht Dice', 'easy', '🎲', 'dice, five dice, score card, two-player'],
   ['ultimate-tic-tac-toe', 'Ultimate Tic-Tac-Toe', 'medium', '#️⃣', 'tic-tac-toe, nine boards, strategy, two-player'],
   ['dots-and-boxes', 'Dots and Boxes', 'easy', '🔲', 'pencil and paper, two-player, chains, classic'],
   ['chess', 'Chess', 'hard', '♛', 'strategy ai classic featured'],

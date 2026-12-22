@@ -1,0 +1,106 @@
+.liars-seats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.liars-seat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 2px solid transparent;
+  text-align: center;
+  min-height: 88px;
+}
+
+.liars-seat.turn {
+  border-color: var(--brand);
+}
+
+.liars-seat.out {
+  opacity: 0.45;
+}
+
+.liars-cup {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.liars-bubble {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+
+.liars-reveal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+}
+
+.liars-reveal .die {
+  --d: 24px;
+  border-width: 2px;
+  border-radius: 5px;
+}
+
+.liars-reveal .match .die {
+  border-color: #facc15;
+  background: #fef9c3;
+}
+
+.liars-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.liars-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.liars-q {
+  min-width: 52px;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+.liars-face {
+  padding: 3px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: transparent;
+}
+
+.liars-face .die {
+  --d: 36px;
+}
+
+.liars-face.on {
+  border-color: var(--brand);
+  background: var(--surface-2);
+}
+
+.liars-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: center;
+}

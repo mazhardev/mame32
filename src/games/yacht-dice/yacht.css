@@ -1,0 +1,77 @@
+.yacht-card {
+  width: min(100%, 420px);
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.yacht-card th,
+.yacht-card td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.yacht-card tbody th {
+  text-align: left;
+  font-weight: 650;
+}
+
+.yacht-card small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.yacht-card thead th {
+  background: var(--surface-2);
+}
+
+.yacht-card thead th.turn {
+  color: var(--brand);
+  box-shadow: inset 0 -3px 0 var(--brand);
+}
+
+.yacht-pick {
+  min-width: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 2px dashed var(--brand);
+  color: var(--brand);
+  font-weight: 800;
+  background: transparent;
+}
+
+.yacht-pick.zero {
+  border-color: var(--border-strong, var(--border));
+  color: var(--text-muted);
+}
+
+.yacht-pick:hover:not(:disabled) {
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+
+.yacht-filled {
+  font-weight: 700;
+}
+
+.yacht-empty {
+  color: var(--text-faint);
+}
+
+.yacht-sub th,
+.yacht-sub td {
+  background: var(--surface-2);
+  font-size: 0.85rem;
+}
+
+.yacht-total th,
+.yacht-total td {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
