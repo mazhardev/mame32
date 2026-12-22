@@ -85,6 +85,32 @@ export const CLUSTERS: CollectionMeta[] = [
     ],
   }),
   cluster({
+    slug: 'dice-games',
+    icon: '🎲',
+    heading: 'Dice games',
+    title: 'Dice Games – Play Free Online',
+    description:
+      'Play {count} free dice games online: Yacht Dice, Farkle, Liar’s Dice, Land Baron, Ludo and more, against the computer or a friend. No download.',
+    intro: [
+      'Roll five dice and fill your score card in [Yacht Dice](game:yacht-dice), push your luck for a big turn in [Farkle](game:farkle), or bluff about the dice under your cup in [Liar’s Dice](game:liars-dice).',
+      'Want a longer game? Buy streets and collect rent in [Land Baron](game:land-baron), or race your tokens in [Ludo](game:ludo) and [Backgammon](game:backgammon). More classics are in [family board games](hub:family-board-games).',
+    ],
+    faqs: [
+      {
+        q: 'What dice games can I play against the computer?',
+        a: 'All of them. [Yacht Dice](game:yacht-dice), [Farkle](game:farkle), [Liar’s Dice](game:liars-dice) and [Land Baron](game:land-baron) have computer opponents that run in your browser, and several also have a two-player mode for one device.',
+      },
+      {
+        q: 'Which dice game is best for beginners?',
+        a: '[Farkle](game:farkle) is quick to learn: roll six dice, keep scoring ones, fives and sets, and stop before you roll nothing. [Snakes and Ladders](game:snakes-and-ladders) is pure luck and great for children.',
+      },
+      {
+        q: 'Are the dice fair?',
+        a: 'Yes. Every roll uses your browser’s random numbers, the same for you and the computer, and nothing is sent to a server.',
+      },
+    ],
+  }),
+  cluster({
     slug: 'card-games-vs-computer',
     icon: '🃏',
     heading: 'Card games against the computer',
