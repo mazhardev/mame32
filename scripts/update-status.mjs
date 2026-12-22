@@ -30,8 +30,10 @@ let total = 0;
 let done = 0;
 const sections = [];
 for (let i = 1; i < parts.length; i += 2) {
-  const rows = [...parts[i + 1].split('];')[0].matchAll(/\['([^']+)', '([^']+)'/g)];
-  const lines = rows.map(([, id, title]) => {
+  // Titles with an apostrophe are written in double quotes.
+  const rows = [...parts[i + 1].split('];')[0].matchAll(/\['([^']+)', (?:'([^']+)'|"([^"]+)")/g)];
+  const lines = rows.map(([, id, single, double]) => {
+    const title = single ?? double;
     const ok = existsSync(resolve(root, 'src/games', id, 'definition.ts'));
     total++;
     if (ok) done++;

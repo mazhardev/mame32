@@ -1,0 +1,84 @@
+.uttt {
+  --u: min(calc((var(--stage-w, 100vw) - 40px) / 9), 50px);
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 8px;
+  padding: 8px;
+  background: var(--text);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.uttt-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, var(--u));
+  gap: 2px;
+  padding: 3px;
+  background: var(--border);
+  border-radius: 8px;
+  transition: box-shadow 0.2s ease;
+}
+
+.uttt-board.active {
+  background: #facc15;
+  box-shadow: 0 0 0 3px #facc15;
+}
+
+.uttt-cell {
+  width: var(--u);
+  height: var(--u);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border-radius: 4px;
+  font-size: calc(var(--u) * 0.62);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.uttt-cell:not(:disabled):hover,
+.uttt-cell:not(:disabled):focus-visible {
+  background: var(--surface-2);
+}
+
+.uttt-cell.p1 {
+  color: #2563eb;
+}
+
+.uttt-cell.p2 {
+  color: #e11d48;
+}
+
+.uttt-cell.last {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.uttt-board.done .uttt-cell {
+  opacity: 0.35;
+}
+
+.uttt-big {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--u) * 2.4);
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.uttt-board.p1 .uttt-big {
+  color: #2563eb;
+}
+
+.uttt-board.p2 .uttt-big {
+  color: #e11d48;
+}
+
+.uttt-board.p3 .uttt-big {
+  color: var(--text-muted);
+}

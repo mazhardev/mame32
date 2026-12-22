@@ -1,0 +1,58 @@
+.durak-top {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.durak-top .seats {
+  flex: 1;
+}
+
+.durak-stock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+}
+
+.durak-trump {
+  transform: rotate(90deg) translateY(-14px);
+}
+
+.durak-back {
+  margin-left: -34px;
+}
+
+.durak-stock b {
+  font-size: 1.1rem;
+  min-width: 22px;
+}
+
+.durak-table {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  min-height: 96px;
+  align-items: center;
+}
+
+.durak-pair {
+  position: relative;
+  padding: 0 22px 18px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+}
+
+.durak-pair.target {
+  box-shadow: 0 0 0 3px #facc15;
+}
+
+.durak-def {
+  position: absolute;
+  left: 22px;
+  top: 18px;
+}

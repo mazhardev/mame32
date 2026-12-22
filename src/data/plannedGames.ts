@@ -35,6 +35,8 @@ function planned(category: GameCategory, rows: Row[]): GameDefinition[] {
 }
 
 const ARCADE: Row[] = [
+  ['blob-feast', 'Blob Feast', 'easy', '🫧', 'io, grow, eat, blobs, split'],
+  ['stick-bridge', 'Stick Bridge', 'easy', '🌉', 'one button, timing, bridge, endless'],
   ['rope-tug', 'Rope Tug', 'easy', '🪢', 'tug of war, button mash, 2 player'],
   ['sumo-shove', 'Sumo Shove', 'easy', '🍙', 'sumo, one button, 2 player'],
   ['beat-tiles', 'Beat Tiles', 'medium', '🎹', 'music, rhythm, tap'],
@@ -85,6 +87,9 @@ const ARCADE: Row[] = [
 ];
 
 const PUZZLE: Row[] = [
+  ['puzzle-cube', 'Puzzle Cube', 'hard', '🧊', 'cube, twisty puzzle, 3d, rotate'],
+  ['pair-link', 'Pair Link', 'easy', '🔗', 'tile matching, connect, pairs, timed'],
+  ['calcudoku', 'Calcudoku', 'medium', '➗', 'number puzzle, cages, arithmetic, latin square'],
   ['line-logic', 'Line Logic', 'medium', '✏️', 'draw, physics, ball'],
   ['knot-undo', 'Knot Undo', 'medium', '🪢', 'untangle, ropes, relaxing'],
   ['locked-room', 'Locked Room', 'medium', '🗝️', 'escape room, clues, codes'],
@@ -158,6 +163,12 @@ const WORD: Row[] = [
 ];
 
 const BOARD: Row[] = [
+  ['xiangqi', 'Xiangqi', 'hard', '🀄', 'chinese chess, strategy, two-player, classic'],
+  ['liars-dice', "Liar's Dice", 'medium', '🎲', 'dice, bluff, bidding, vs computer'],
+  ['farkle', 'Farkle', 'easy', '🎲', 'dice, push your luck, two-player'],
+  ['yacht-dice', 'Yacht Dice', 'easy', '🎲', 'dice, five dice, score card, two-player'],
+  ['ultimate-tic-tac-toe', 'Ultimate Tic-Tac-Toe', 'medium', '#️⃣', 'tic-tac-toe, nine boards, strategy, two-player'],
+  ['dots-and-boxes', 'Dots and Boxes', 'easy', '🔲', 'pencil and paper, two-player, chains, classic'],
   ['chess', 'Chess', 'hard', '♛', 'strategy ai classic featured'],
   ['checkers', 'Checkers', 'medium', '⚫', 'strategy ai classic'],
   ['tic-tac-toe', 'Tic-Tac-Toe', 'easy', '❌', 'ai two-player classic featured'],
@@ -182,6 +193,10 @@ const BOARD: Row[] = [
 ];
 
 const CARD: Row[] = [
+  ['court-piece', 'Court Piece', 'medium', '♠️', 'cards, rang, trick-taking, partners, trumps'],
+  ['durak', 'Durak', 'medium', '🃏', 'cards, attack and defend, trumps, russian'],
+  ['cheat-cards', 'Cheat', 'easy', '🤥', 'cards, bluff, party, shedding'],
+  ['go-fish', 'Go Fish', 'easy', '🐟', 'cards, kids, family, books'],
   ['card-crawl', 'Card Crawl', 'hard', '🗡️', 'deckbuilder, dungeon, roguelike'],
   ['hand-rush', 'Hand Rush', 'medium', '🃏', 'poker hands roguelike charms cards score'],
   ['klondike-solitaire', 'Klondike Solitaire', 'medium', '🃏', 'solitaire classic featured'],
@@ -205,6 +220,7 @@ const CARD: Row[] = [
 ];
 
 const SPORTS: Row[] = [
+  ['hand-cricket', 'Hand Cricket', 'easy', '🏏', 'cricket, odd or even, fingers, playground'],
   ['beach-volley', 'Beach Volley', 'easy', '🏐', 'volleyball, beach, spike'],
   ['shuttle-smash', 'Shuttle Smash', 'medium', '🏸', 'badminton, smash, racket'],
   ['kabaddi-raid', 'Kabaddi Raid', 'medium', '🤼', 'kabaddi, raid, tag'],
@@ -278,6 +294,8 @@ const ACTION: Row[] = [
 ];
 
 const STRATEGY: Row[] = [
+  ['land-baron', 'Land Baron', 'medium', '🏘️', 'property, board game, dice, landlord'],
+  ['manor-mystery', 'Manor Mystery', 'medium', '🕵️', 'deduction, detective, mystery, whodunit'],
   ['critter-clash', 'Critter Clash', 'medium', '🦔', 'auto battler, animals, team'],
   ['merge-legion', 'Merge Legion', 'medium', '⚔️', 'merge, army, auto battle'],
   ['tower-defense', 'Tower Defense', 'hard', '🗼', 'waves towers strategy featured'],
@@ -327,6 +345,7 @@ const EDUCATIONAL: Row[] = [
 ];
 
 const CASUAL: Row[] = [
+  ['bingo', 'Bingo', 'easy', '🎱', 'bingo, tambola, housie, numbers, family'],
   ['deep-hook', 'Deep Hook', 'easy', '🎣', 'fishing, upgrades, casual'],
   ['hue-hide', 'Hue Hide', 'easy', '🎨', 'hide and seek colour camouflage stealth levels'],
   ['smash-lab', 'Smash Lab', 'easy', '💥', 'destruction physics sandbox bombs towers'],
@@ -367,6 +386,7 @@ const CREATIVE: Row[] = [
 ];
 
 const BRAIN: Row[] = [
+  ['make-24', 'Make 24', 'medium', '🧮', '24 game, maths, arithmetic, numbers'],
   ['brain-twist', 'Brain Twist', 'medium', '🧠', 'brain teaser tricky riddle think outside the box'],
   ['simon-memory', 'Simon Memory', 'medium', '🔴', 'memory sequence classic featured'],
   ['memory-sequence', 'Memory Sequence', 'medium', '🔢', 'memory recall span'],

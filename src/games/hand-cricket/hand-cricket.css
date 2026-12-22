@@ -1,0 +1,69 @@
+.hc-arena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 16px;
+  width: 100%;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #3f9b4f, #2f7a3d);
+  color: #f0fdf4;
+}
+
+.hc-hand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 96px;
+}
+
+.hc-who {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.hc-show {
+  font-size: 64px;
+  line-height: 1;
+  font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+}
+
+.hc-hand b {
+  font-size: 1.4rem;
+  min-height: 1.4em;
+}
+
+.hc-vs {
+  font-weight: 900;
+  opacity: 0.8;
+}
+
+.hc-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 360px);
+}
+
+.hc-num {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-size: 30px;
+  font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
+}
+
+.hc-num b {
+  font-family: inherit;
+  font-size: 1.1rem;
+}
+
+.hc-num:hover:not(:disabled) {
+  border-color: var(--brand);
+}

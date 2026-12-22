@@ -1,0 +1,68 @@
+.dots-board {
+  width: min(calc(var(--stage-w, 100vw) - 24px), 460px);
+  height: auto;
+  touch-action: manipulation;
+  user-select: none;
+  background: var(--surface-2);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.dots-dot {
+  fill: var(--text);
+}
+
+.dots-line .hit {
+  stroke: transparent;
+  stroke-width: 22;
+  stroke-linecap: round;
+}
+
+.dots-line .ink {
+  stroke: var(--border);
+  stroke-width: 3;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+}
+
+.dots-line.free {
+  cursor: pointer;
+}
+
+.dots-line.free:hover .ink,
+.dots-line.free:focus-visible .ink {
+  stroke: var(--brand);
+  stroke-dasharray: none;
+  stroke-width: 5;
+  opacity: 0.6;
+}
+
+.dots-line:focus {
+  outline: none;
+}
+
+.dots-line.drawn .ink {
+  stroke-dasharray: none;
+  stroke-width: 6;
+}
+
+.dots-line.last .ink {
+  stroke-width: 8;
+}
+
+.dots-box text {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dots-box rect {
+    animation: dots-fill 0.25s ease-out;
+  }
+}
+
+@keyframes dots-fill {
+  from {
+    opacity: 0;
+  }
+}

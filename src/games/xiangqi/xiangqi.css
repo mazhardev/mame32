@@ -1,0 +1,139 @@
+.xq-board {
+  --xq: min(calc(var(--stage-w, 100vw) - 24px), 460px);
+  position: relative;
+  width: var(--xq);
+  aspect-ratio: 9 / 10;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f2d29b, #e0b56e);
+  box-shadow: var(--shadow-md), inset 0 0 0 3px #8b5a2b;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.xq-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.xq-lines line {
+  stroke: #6b3f17;
+  stroke-width: 0.035;
+}
+
+.xq-lines text {
+  font-size: 0.42px;
+  fill: rgba(107, 63, 23, 0.7);
+  font-weight: 700;
+  dominant-baseline: middle;
+}
+
+.xq-piece,
+.xq-dot,
+.xq-from {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.xq-piece {
+  width: calc(var(--xq) / 9 * 0.86);
+  height: calc(var(--xq) / 9 * 0.86);
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--xq) / 9 * 0.48);
+  font-weight: 800;
+  line-height: 1;
+  background: radial-gradient(circle at 40% 35%, #fffaf0, #f3e2bf);
+  border: 2px solid currentColor;
+  box-shadow: 0 2px 0 #9a6b35, 0 3px 6px rgba(0, 0, 0, 0.3);
+  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', 'Noto Sans CJK SC', serif;
+}
+
+.xq-piece.red {
+  color: #c2261d;
+}
+
+.xq-piece.black {
+  color: #1f2937;
+}
+
+.xq-piece:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.xq-piece.sel {
+  box-shadow: 0 0 0 3px #2563eb, 0 3px 6px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -56%);
+}
+
+.xq-piece.hit {
+  box-shadow: 0 0 0 3px #dc2626, 0 3px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.xq-piece.last {
+  outline: 2px dashed rgba(37, 99, 235, 0.65);
+  outline-offset: 2px;
+}
+
+.xq-piece.check {
+  animation: xq-pulse 0.9s ease-in-out infinite alternate;
+}
+
+.xq-check {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  font-family: inherit;
+}
+
+.xq-dot {
+  width: calc(var(--xq) / 9 * 0.8);
+  height: calc(var(--xq) / 9 * 0.8);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+.xq-dot span {
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.75);
+}
+
+.xq-from {
+  width: calc(var(--xq) / 9 * 0.36);
+  height: calc(var(--xq) / 9 * 0.36);
+  border-radius: 50%;
+  border: 2px dashed rgba(37, 99, 235, 0.65);
+  pointer-events: none;
+}
+
+@keyframes xq-pulse {
+  to {
+    box-shadow: 0 0 0 5px rgba(220, 38, 38, 0.65), 0 3px 6px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xq-piece.check {
+    animation: none;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.7);
+  }
+}
