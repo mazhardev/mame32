@@ -87,6 +87,7 @@ const ARCADE: Row[] = [
 ];
 
 const PUZZLE: Row[] = [
+  ['calcudoku', 'Calcudoku', 'medium', '➗', 'number puzzle, cages, arithmetic, latin square'],
   ['line-logic', 'Line Logic', 'medium', '✏️', 'draw, physics, ball'],
   ['knot-undo', 'Knot Undo', 'medium', '🪢', 'untangle, ropes, relaxing'],
   ['locked-room', 'Locked Room', 'medium', '🗝️', 'escape room, clues, codes'],
