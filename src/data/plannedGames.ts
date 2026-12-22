@@ -189,6 +189,7 @@ const BOARD: Row[] = [
 ];
 
 const CARD: Row[] = [
+  ['court-piece', 'Court Piece', 'medium', '♠️', 'cards, rang, trick-taking, partners, trumps'],
   ['durak', 'Durak', 'medium', '🃏', 'cards, attack and defend, trumps, russian'],
   ['cheat-cards', 'Cheat', 'easy', '🤥', 'cards, bluff, party, shedding'],
   ['go-fish', 'Go Fish', 'easy', '🐟', 'cards, kids, family, books'],
