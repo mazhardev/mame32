@@ -294,6 +294,7 @@ const ACTION: Row[] = [
 ];
 
 const STRATEGY: Row[] = [
+  ['manor-mystery', 'Manor Mystery', 'medium', '🕵️', 'deduction, detective, mystery, whodunit'],
   ['critter-clash', 'Critter Clash', 'medium', '🦔', 'auto battler, animals, team'],
   ['merge-legion', 'Merge Legion', 'medium', '⚔️', 'merge, army, auto battle'],
   ['tower-defense', 'Tower Defense', 'hard', '🗼', 'waves towers strategy featured'],
