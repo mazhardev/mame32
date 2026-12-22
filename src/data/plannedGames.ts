@@ -162,6 +162,7 @@ const WORD: Row[] = [
 ];
 
 const BOARD: Row[] = [
+  ['xiangqi', 'Xiangqi', 'hard', '🀄', 'chinese chess, strategy, two-player, classic'],
   ['liars-dice', "Liar's Dice", 'medium', '🎲', 'dice, bluff, bidding, vs computer'],
   ['farkle', 'Farkle', 'easy', '🎲', 'dice, push your luck, two-player'],
   ['yacht-dice', 'Yacht Dice', 'easy', '🎲', 'dice, five dice, score card, two-player'],
