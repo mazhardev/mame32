@@ -487,3 +487,24 @@ and Crash Derby.
 - Share images for all thirty are in `public/og/games/`, made with Pillow
   because Chromium is not installed here; `npm run og-images -- --force`
   would redraw them in the usual style.
+
+## Claude update — twenty world-famous games (2026-12-22)
+
+At the user's request Claude added twenty more games. Fourteen are classic
+or traditional games played around the world: Dots and Boxes, Ultimate
+Tic-Tac-Toe, Yacht Dice, Farkle, Liar's Dice, Go Fish, Cheat, Durak, Court
+Piece, Hand Cricket, Bingo, Make 24, Calcudoku and Xiangqi. Six are original
+games in famous styles: Stick Bridge, Blob Feast, Pair Link, Puzzle Cube,
+Manor Mystery (who/where/what deduction) and Land Baron (property dice game
+in the landlord-game tradition). Names, boards and art are the site's own.
+
+- Same layout as before: `src/games/<id>/` with engine, component, tests and a
+  catalog row; computer opponents are local and tested for legal moves.
+- New shared pieces: `_shared/dicegames/DiceTray.tsx` (Yacht Dice, Farkle,
+  Liar's Dice) and `_shared/cards/Seats.tsx` (Go Fish, Cheat).
+- New topic hub `dice-games` in `src/data/topicIndex.ts` with its copy in
+  `clusters.ts`; other new games joined existing hubs.
+- `scripts/update-status.mjs` now reads titles written in double quotes
+  (Liar's Dice, Nine Men's Morris).
+- Share images are in `public/og/` and again made with Pillow, because
+  Chromium could not be downloaded here.
