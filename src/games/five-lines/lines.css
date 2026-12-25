@@ -1,0 +1,81 @@
+.fl-board {
+  --size: min(calc(100vw - 40px), 470px, calc(100vh - 320px));
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: var(--size);
+  height: var(--size);
+  gap: 3px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #334155;
+  box-shadow: var(--shadow-md);
+}
+
+.fl-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #cbd5e1, #94a3b8);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.fl-cell:focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: -3px;
+}
+
+.fl-ball {
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.9) 0 12%, var(--ball) 42%, color-mix(in srgb, var(--ball), #000 35%) 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.fl-ball.fresh {
+  animation: fl-grow 0.3s ease-out;
+}
+
+.fl-cell.sel .fl-ball {
+  animation: fl-bounce 0.5s ease-in-out infinite alternate;
+}
+
+.fl-cell.flash {
+  background: #fef9c3;
+}
+
+.fl-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.fl-next i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.25);
+}
+
+@keyframes fl-grow {
+  from {
+    transform: scale(0.2);
+  }
+}
+
+@keyframes fl-bounce {
+  to {
+    transform: translateY(-14%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-ball.fresh,
+  .fl-cell.sel .fl-ball {
+    animation: none;
+  }
+}

@@ -1,0 +1,135 @@
+.ff-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: min(100%, 720px);
+}
+
+.ff-mine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 12px;
+  background: var(--surface-2, rgba(127, 127, 127, 0.12));
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.ff-mine .ff-face {
+  width: 48px;
+}
+
+.ff-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.ff-log li:not(:first-child) {
+  opacity: 0.6;
+}
+
+.ff-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 6px;
+  width: min(100%, 720px);
+}
+
+@media (min-width: 640px) {
+  .ff-board {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.ff-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--surface-1, #fff);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.ff-card .ff-face {
+  width: 100%;
+}
+
+.ff-bg {
+  fill: #dbeafe;
+}
+
+.ff-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ff-card.down {
+  opacity: 0.28;
+  transform: scale(0.92);
+  filter: grayscale(1);
+}
+
+.ff-card.sel {
+  border-color: var(--color-focus, #2563eb);
+  transform: translateY(-3px);
+}
+
+.ff-card.reveal {
+  opacity: 1;
+  filter: none;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.35);
+}
+
+.ff-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ff-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  width: min(100%, 720px);
+}
+
+.ff-q {
+  padding: 6px 10px;
+  border: 1px solid var(--color-border, rgba(127, 127, 127, 0.4));
+  border-radius: 999px;
+  background: var(--surface-1, transparent);
+  color: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.ff-q:hover:not(:disabled) {
+  border-color: var(--color-focus, #2563eb);
+}
+
+.ff-q:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ff-q small {
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-card {
+    transition: none;
+  }
+}

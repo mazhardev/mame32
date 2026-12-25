@@ -35,6 +35,12 @@ function planned(category: GameCategory, rows: Row[]): GameDefinition[] {
 }
 
 const ARCADE: Row[] = [
+  ['peg-pop', 'Peg Pop', 'medium', '🔵', 'pegs, physics, aim, bounce'],
+  ['brick-volley', 'Brick Volley', 'easy', '🧱', 'bricks, balls, aim, endless'],
+  ['number-snake', 'Number Snake', 'easy', '🐍', 'snake, numbers, blocks, endless'],
+  ['light-trails', 'Light Trails', 'medium', '🏍️', 'light bikes, neon, two-player'],
+  ['wall-trap', 'Wall Trap', 'medium', '🧊', 'walls, bouncing balls, territory'],
+  ['beetle-barrage', 'Beetle Barrage', 'medium', '🐛', 'shooter, bugs, garden, retro'],
   ['blob-feast', 'Blob Feast', 'easy', '🫧', 'io, grow, eat, blobs, split'],
   ['stick-bridge', 'Stick Bridge', 'easy', '🌉', 'one button, timing, bridge, endless'],
   ['rope-tug', 'Rope Tug', 'easy', '🪢', 'tug of war, button mash, 2 player'],
@@ -87,6 +93,11 @@ const ARCADE: Row[] = [
 ];
 
 const PUZZLE: Row[] = [
+  ['germ-buster', 'Germ Buster', 'medium', '💊', 'capsules, falling, colour matching'],
+  ['roll-the-block', 'Roll the Block', 'medium', '🟧', 'rolling block, tiles, levels'],
+  ['klotski', 'Klotski', 'medium', '🟥', 'sliding blocks, classic, levels'],
+  ['color-flood', 'Color Flood', 'easy', '🌈', 'colours, flood fill, moves'],
+  ['five-lines', 'Five Lines', 'medium', '🟣', 'balls, lines, colours'],
   ['puzzle-cube', 'Puzzle Cube', 'hard', '🧊', 'cube, twisty puzzle, 3d, rotate'],
   ['pair-link', 'Pair Link', 'easy', '🔗', 'tile matching, connect, pairs, timed'],
   ['calcudoku', 'Calcudoku', 'medium', '➗', 'number puzzle, cages, arithmetic, latin square'],
@@ -163,6 +174,9 @@ const WORD: Row[] = [
 ];
 
 const BOARD: Row[] = [
+  ['royal-game-of-ur', 'Royal Game of Ur', 'medium', '🏺', 'ancient, race, dice, two-player'],
+  ['tigers-and-goats', 'Tigers and Goats', 'medium', '🐯', 'bagh-chal, nepal, hunt, two-player'],
+  ['shut-the-box', 'Shut the Box', 'easy', '🎲', 'dice, tiles, pub game'],
   ['xiangqi', 'Xiangqi', 'hard', '🀄', 'chinese chess, strategy, two-player, classic'],
   ['liars-dice', "Liar's Dice", 'medium', '🎲', 'dice, bluff, bidding, vs computer'],
   ['farkle', 'Farkle', 'easy', '🎲', 'dice, push your luck, two-player'],
@@ -193,6 +207,7 @@ const BOARD: Row[] = [
 ];
 
 const CARD: Row[] = [
+  ['call-break', 'Call Break', 'medium', '♠️', 'cards, trick-taking, spades, nepal'],
   ['court-piece', 'Court Piece', 'medium', '♠️', 'cards, rang, trick-taking, partners, trumps'],
   ['durak', 'Durak', 'medium', '🃏', 'cards, attack and defend, trumps, russian'],
   ['cheat-cards', 'Cheat', 'easy', '🤥', 'cards, bluff, party, shedding'],
@@ -220,6 +235,7 @@ const CARD: Row[] = [
 ];
 
 const SPORTS: Row[] = [
+  ['ski-dash', 'Ski Dash', 'medium', '⛷️', 'skiing, snow, downhill, slalom'],
   ['hand-cricket', 'Hand Cricket', 'easy', '🏏', 'cricket, odd or even, fingers, playground'],
   ['beach-volley', 'Beach Volley', 'easy', '🏐', 'volleyball, beach, spike'],
   ['shuttle-smash', 'Shuttle Smash', 'medium', '🏸', 'badminton, smash, racket'],
@@ -270,6 +286,7 @@ const RACING: Row[] = [
 ];
 
 const ACTION: Row[] = [
+  ['split-pop', 'Split Pop', 'medium', '🎈', 'bubbles, rope, splitting'],
   ['patang-fight', 'Patang Fight', 'medium', '🪁', 'kite fighting, basant, timing'],
   ['charge-climb', 'Charge Climb', 'hard', '🧊', 'jump, charge jump, tower'],
   ['peak-grind', 'Peak Grind', 'hard', '🏔️', 'climbing, rage game, physics'],
@@ -294,6 +311,7 @@ const ACTION: Row[] = [
 ];
 
 const STRATEGY: Row[] = [
+  ['dice-domains', 'Dice Domains', 'medium', '🗺️', 'dice, territory, conquest'],
   ['land-baron', 'Land Baron', 'medium', '🏘️', 'property, board game, dice, landlord'],
   ['manor-mystery', 'Manor Mystery', 'medium', '🕵️', 'deduction, detective, mystery, whodunit'],
   ['critter-clash', 'Critter Clash', 'medium', '🦔', 'auto battler, animals, team'],
@@ -345,6 +363,7 @@ const EDUCATIONAL: Row[] = [
 ];
 
 const CASUAL: Row[] = [
+  ['pocket-pet', 'Pocket Pet', 'easy', '🐣', 'virtual pet, care, cute'],
   ['bingo', 'Bingo', 'easy', '🎱', 'bingo, tambola, housie, numbers, family'],
   ['deep-hook', 'Deep Hook', 'easy', '🎣', 'fishing, upgrades, casual'],
   ['hue-hide', 'Hue Hide', 'easy', '🎨', 'hide and seek colour camouflage stealth levels'],
@@ -386,6 +405,7 @@ const CREATIVE: Row[] = [
 ];
 
 const BRAIN: Row[] = [
+  ['face-finder', 'Face Finder', 'easy', '👀', 'deduction, faces, guessing'],
   ['make-24', 'Make 24', 'medium', '🧮', '24 game, maths, arithmetic, numbers'],
   ['brain-twist', 'Brain Twist', 'medium', '🧠', 'brain teaser tricky riddle think outside the box'],
   ['simon-memory', 'Simon Memory', 'medium', '🔴', 'memory sequence classic featured'],

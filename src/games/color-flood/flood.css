@@ -1,0 +1,80 @@
+.cf-board {
+  --n: 14;
+  --size: min(calc(100vw - 40px), 460px, calc(100vh - 330px));
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.cf-cell {
+  transition: background 0.25s ease;
+}
+
+.cf-cell.in {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.cf-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cf-swatch {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.cf-swatch span {
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.cf-swatch:not(:disabled):hover {
+  transform: scale(1.08);
+}
+
+.cf-swatch.current {
+  opacity: 0.35;
+}
+
+.cf-swatch.dim:not(.current) {
+  opacity: 0.6;
+}
+
+.cf-swatch.hint {
+  outline: 4px solid #fde047;
+  outline-offset: 2px;
+  animation: cf-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes cf-pulse {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-cell,
+  .cf-swatch {
+    transition: none;
+  }
+
+  .cf-swatch.hint {
+    animation: none;
+  }
+}
