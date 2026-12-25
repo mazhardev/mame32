@@ -16,6 +16,12 @@
   font-size: 0.85rem;
 }
 
+/* Full width of the felt's content box: the hand measures it to fit its cards. */
+.card-hand-fit {
+  width: 100%;
+  min-width: 0;
+}
+
 .card-hand {
   position: relative;
   max-width: 100%;

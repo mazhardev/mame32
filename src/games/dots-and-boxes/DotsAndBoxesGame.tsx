@@ -154,7 +154,8 @@ export default function DotsAndBoxesGame() {
               }}
             >
               <line x1={x1} y1={y1} x2={x2} y2={y2} className="hit" />
-              <line x1={x1} y1={y1} x2={x2} y2={y2} className="ink" stroke={owner ? COLORS[owner] : undefined} />
+              {/* Inline style, not the stroke attribute: dots.css sets .ink's stroke, and CSS beats SVG attributes. */}
+              <line x1={x1} y1={y1} x2={x2} y2={y2} className="ink" style={owner ? { stroke: COLORS[owner] } : undefined} />
             </g>
           );
         })}

@@ -64,7 +64,7 @@ const INTENT_COLLECTIONS: CollectionMeta[] = [
       },
       {
         q: 'Do I need an internet connection to play with a friend?',
-        a: 'No. Two-player games run entirely in your browser on one device, so they keep working offline once the site has loaded.',
+        a: 'No. Two-player games run entirely in your browser on one device, so they keep working offline once you have opened them.',
       },
     ],
     includes: isTwoPlayer,

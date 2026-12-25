@@ -177,7 +177,7 @@ If IndexedDB is unavailable (private browsing, disabled storage, quota exceeded)
 
 ## Offline / PWA behaviour
 
-`vite-plugin-pwa` generates a service worker that precaches the application shell and every built asset. Games are code-split, so a game becomes available offline once you have opened it at least once. There are no runtime network calls.
+`vite-plugin-pwa` generates a service worker that precaches only the application shell: `index.html`, the icons, the entry chunk and the pages it loads (about 1.2 MB). Each game's files are cached the first time the game is opened (a cache-first route for `/assets/`), so a game becomes available offline once you have opened it at least once, and a first visit no longer downloads every game. `src/build/pwaShell.ts` picks the shell from the Rollup bundle. There are no runtime network calls.
 
 ---
 
