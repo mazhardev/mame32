@@ -1,0 +1,86 @@
+.bc-board {
+  width: min(calc(100vw - 32px), 460px, calc(100vh - 290px));
+  height: auto;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.bc-mat {
+  fill: #e9d8a6;
+  stroke: #92400e;
+  stroke-width: 4;
+}
+
+.bc-line {
+  stroke: #7c2d12;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.bc-last {
+  stroke: #f59e0b;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.bc-point {
+  cursor: default;
+  outline: none;
+}
+
+.bc-hit {
+  fill: transparent;
+}
+
+.bc-dot {
+  fill: #7c2d12;
+}
+
+.bc-point.target {
+  cursor: pointer;
+}
+
+.bc-point.target .bc-dot {
+  fill: #16a34a;
+  stroke: #dcfce7;
+  stroke-width: 3;
+}
+
+.bc-tiger {
+  fill: #fb923c;
+  stroke: #7c2d12;
+  stroke-width: 3;
+}
+
+.bc-goat {
+  fill: #f8fafc;
+  stroke: #475569;
+  stroke-width: 3;
+}
+
+.bc-point.can {
+  cursor: pointer;
+}
+
+.bc-point.can .bc-tiger,
+.bc-point.can .bc-goat {
+  stroke: #16a34a;
+  stroke-width: 4;
+}
+
+.bc-point.sel .bc-tiger,
+.bc-point.sel .bc-goat {
+  stroke: #facc15;
+  stroke-width: 6;
+}
+
+.bc-point:focus-visible .bc-hit {
+  stroke: #2563eb;
+  stroke-width: 3;
+}
+
+.bc-emoji {
+  font-size: 28px;
+  pointer-events: none;
+}
