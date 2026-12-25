@@ -67,7 +67,7 @@ export const CLUSTERS: CollectionMeta[] = [
       'Play {count} free family board games online: Ludo, Carrom, Snakes and Ladders, Mancala, Dominoes and Backgammon – vs the computer or a friend. No download.',
     intro: [
       'The board games families play at home, ready on any screen. Race your tokens in [Ludo](game:ludo), flick the striker in [Carrom](game:carrom), or climb and slide in [Snakes and Ladders](game:snakes-and-ladders).',
-      'For a slower, thinking game, sow seeds in [Mancala](game:mancala), match ends in [Dominoes](game:dominoes) or race home in [Backgammon](game:backgammon). Most play against the computer or a friend on the same device; see all [2 player games](hub:2-player-games).',
+      'For a slower, thinking game, sow seeds in [Mancala](game:mancala), match ends in [Dominoes](game:dominoes) or race home in [Backgammon](game:backgammon). Try ancient classics too: the [Royal Game of Ur](game:royal-game-of-ur) from Mesopotamia and [Tigers and Goats](game:tigers-and-goats) from Nepal. Most play against the computer or a friend on the same device; see all [2 player games](hub:2-player-games).',
     ],
     faqs: [
       {
@@ -94,6 +94,7 @@ export const CLUSTERS: CollectionMeta[] = [
     intro: [
       'Roll five dice and fill your score card in [Yacht Dice](game:yacht-dice), push your luck for a big turn in [Farkle](game:farkle), or bluff about the dice under your cup in [Liar’s Dice](game:liars-dice).',
       'Want a longer game? Buy streets and collect rent in [Land Baron](game:land-baron), or race your tokens in [Ludo](game:ludo) and [Backgammon](game:backgammon). More classics are in [family board games](hub:family-board-games).',
+      'Some of the oldest games in the world use dice too: race across the 4,500-year-old board of the [Royal Game of Ur](game:royal-game-of-ur), flip tiles down in the pub game [Shut the Box](game:shut-the-box), or conquer an island one battle at a time in [Dice Domains](game:dice-domains).',
     ],
     faqs: [
       {
@@ -119,7 +120,7 @@ export const CLUSTERS: CollectionMeta[] = [
       'Play {count} free card games against the computer: Hearts, Spades, Rummy, Crazy Eights, War and Poker. Computer players run in your browser. No download.',
     intro: [
       'Classic trick-taking and shedding games with computer players that never keep you waiting. Dodge the Queen of Spades in [Hearts](game:hearts), bid with a partner in [Spades](game:spades), or form sets and runs in [Rummy](game:rummy-vs-computer).',
-      'For a quick hand, empty your cards first in [Crazy Eights](game:crazy-eights) or flip for the higher card in [War](game:war-card). Playing alone? The [solitaire games](hub:solitaire-games) need no opponent at all.',
+      'For a quick hand, empty your cards first in [Crazy Eights](game:crazy-eights) or flip for the higher card in [War](game:war-card). From Nepal and South Asia, call your tricks and make them in [Call Break](game:call-break). Playing alone? The [solitaire games](hub:solitaire-games) need no opponent at all.',
     ],
     faqs: [
       {
@@ -223,7 +224,7 @@ export const CLUSTERS: CollectionMeta[] = [
       'Play {count} free match 3 games online: swap gems, match sweets, pop bubbles and shoot marble chains. No download, no sign-up, no purchases.',
     intro: [
       'Line up three of a kind and watch them vanish. Swap gems against the clock in [Match Three](game:match-three), or work through 120 sweet levels in [Candy Match](game:candy-match).',
-      'Prefer to aim? Pop colours in [Bubble Shooter](game:bubble-shooter), trap sea monsters in [Bubble Buddies](game:bubble-buddies), or stop a rolling chain in [Marble Chain](game:marble-chain). For calmer play, see [relaxing games](hub:relaxing-games).',
+      'Prefer to aim? Pop colours in [Bubble Shooter](game:bubble-shooter), trap sea monsters in [Bubble Buddies](game:bubble-buddies), or stop a rolling chain in [Marble Chain](game:marble-chain). Line up five balls on a board in [Five Lines](game:five-lines). For calmer play, see [relaxing games](hub:relaxing-games).',
     ],
     faqs: [
       {
@@ -380,6 +381,7 @@ export const CLUSTERS: CollectionMeta[] = [
     intro: [
       'Fit, drop and stack. Rotate falling pieces to clear rows in [Block Drop](game:block-drop), or place shapes on a grid to clear rows and columns in [Block Puzzle](game:block-puzzle).',
       'Build up instead of clearing: stack sliding blocks in [Stack Tower](game:stack-tower) or swing them from a crane in [Stack Blocks](game:stack-blocks). [Falling Blocks](game:falling-blocks) turns it around – dodge them and climb. For number tiles, try [2048](game:number-merge-2048).',
+      'Clear germs with falling two-colour capsules in [Germ Buster](game:germ-buster), slide the big block out of the tray in [Klotski](game:klotski), or tip a tall block into the hole in [Roll the Block](game:roll-the-block).',
     ],
     faqs: [
       {

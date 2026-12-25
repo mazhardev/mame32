@@ -518,3 +518,25 @@ The user asked Claude to check the live site for problems, then to fix three of 
 - **Service worker** no longer precaches every game: 32 files (about 1.2 MB) instead of 530 (4.5 MB). `src/build/pwaShell.ts` keeps the entry chunk, its imports and lazy pages, and stops at lazy imports from `src/games/`; a cache-first runtime route caches `/assets/` files when a game is first opened. README "Offline / PWA behaviour" updated.
 - Gates: typecheck, lint, 2,916 tests in 334 files and the build pass.
 
+## Claude update — twenty more viral and traditional games (2026-12-25)
+
+At the user's request Claude added twenty more games, chosen after a review
+of the whole catalog so none repeats an existing game. Five are traditional
+games that keep their real names: Royal Game of Ur, Tigers and Goats
+(Bagh-Chal), Call Break, Klotski and Shut the Box. Fifteen are original games
+in the style of famous ones, with the site's own names, levels and art: Peg
+Pop, Brick Volley, Number Snake, Light Trails, Wall Trap, Ski Dash, Split Pop,
+Beetle Barrage, Germ Buster, Roll the Block, Color Flood, Five Lines, Dice
+Domains, Face Finder and Pocket Pet.
+
+- Same layout as before: `src/games/<id>/` with engine, component, tests and a
+  catalog row. The nine arcade games use the shared ArcadeSpec kit; computer
+  opponents (Ur, Tigers and Goats, Call Break, Dice Domains, Face Finder,
+  Light Trails, Shut the Box) run locally and are tested for legal moves.
+- Klotski and Roll the Block ship hand-checked level packs; each level's par
+  is the solver's shortest solution, and the tests re-solve every level.
+- Pocket Pet saves through `_shared/idle/useIdleSave`; time away counts at a
+  quarter rate, is capped, and never drops the pet's needs below a floor.
+- New games joined the dice, family board, card, block and match-3 hubs.
+- Share images in `public/og/games/` were again made with Pillow (no Chromium
+  here), copying the layout of `scripts/og-images.ts`.
