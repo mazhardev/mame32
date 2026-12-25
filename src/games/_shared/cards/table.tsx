@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import type { Card } from './deck';
 import { PlayingCard } from './PlayingCard';
 import './table.css';
@@ -57,27 +57,66 @@ interface HandProps {
   label?: string;
 }
 
+/**
+ * Horizontal step between overlapping cards so `count` cards of `width` px fit
+ * in `avail` px: spread out when there is room, overlap when crowded, but
+ * always leave each card's corner (rank and suit) showing.
+ */
+export function handStep(width: number, count: number, avail: number): number {
+  return Math.max(width * 0.42, Math.min(width + 6, (avail - width) / Math.max(1, count - 1)));
+}
+
+/**
+ * Width of the box an element sits in, kept up to date as it resizes; null
+ * until it has been measured (and where layout is unavailable, as in tests).
+ */
+function useBoxWidth<T extends HTMLElement>(): [RefObject<T>, number | null] {
+  const ref = useRef<T>(null);
+  const [w, setW] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const on = () => setW(el.clientWidth > 0 ? el.clientWidth : null);
+    on();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', on);
+      return () => window.removeEventListener('resize', on);
+    }
+    const ro = new ResizeObserver(on);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, w];
+}
+
 /** A row of overlapping cards, e.g. a player's hand. */
 export function Hand({ cards, width, step, selected, playable, onPick, label }: HandProps) {
-  const avail = Math.min(useFeltWidth(), 860);
-  const gap = step ?? Math.max(width * 0.42, Math.min(width + 6, (avail - width) / Math.max(1, cards.length - 1)));
+  // Measure the felt's inner width rather than the game stage: the board
+  // layout is narrower than the stage on wide screens, so a hand sized to the
+  // stage ran off the felt and hid its last card.
+  const [fitRef, measured] = useBoxWidth<HTMLDivElement>();
+  const fallback = Math.min(useFeltWidth(), 860);
+  const avail = measured ?? fallback;
+  const gap = step ?? handStep(width, cards.length, avail);
   const total = cards.length ? width + gap * (cards.length - 1) : width;
   return (
-    <div className="card-hand" style={{ width: total, height: Math.round(width * 1.45) + 12 }} aria-label={label}>
-      {cards.map((c, i) => {
-        const can = playable ? playable(c, i) : !!onPick;
-        return (
-          <div key={c.id} className="card-hand-slot" style={{ left: i * gap, zIndex: i }}>
-            <PlayingCard
-              card={c}
-              width={width}
-              selected={selected?.(c, i)}
-              dimmed={!!playable && !can}
-              onClick={onPick && can ? () => onPick(c, i) : undefined}
-            />
-          </div>
-        );
-      })}
+    <div className="card-hand-fit" ref={fitRef}>
+      <div className="card-hand" style={{ width: total, height: Math.round(width * 1.45) + 12 }} aria-label={label}>
+        {cards.map((c, i) => {
+          const can = playable ? playable(c, i) : !!onPick;
+          return (
+            <div key={c.id} className="card-hand-slot" style={{ left: i * gap, zIndex: i }}>
+              <PlayingCard
+                card={c}
+                width={width}
+                selected={selected?.(c, i)}
+                dimmed={!!playable && !can}
+                onClick={onPick && can ? () => onPick(c, i) : undefined}
+              />
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

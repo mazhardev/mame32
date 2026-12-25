@@ -508,3 +508,13 @@ in the landlord-game tradition). Names, boards and art are the site's own.
   (Liar's Dice, Nine Men's Morris).
 - Share images are in `public/og/` and again made with Pillow, because
   Chromium could not be downloaded here.
+
+## Claude update — three fixes from the site check (2026-12-25)
+
+The user asked Claude to check the live site for problems, then to fix three of them.
+
+- **Card hands ran off the felt** on desktop and tablet (Hearts, Spades, Court Piece, Cheat, Crazy Eights; the last card was cut off). `Hand` in `_shared/cards/table.tsx` sized itself to the game stage, which is wider than the 760px board layout. It now measures its own box (`.card-hand-fit`, the felt's content width) with a ResizeObserver and falls back to the old estimate where there is no layout. `handStep` is exported and tested.
+- **Dots and Boxes** drew played lines in the border grey: `dots.css` sets `.ink { stroke }`, which beats the SVG `stroke` attribute. The player colour is now an inline style; a component test covers it.
+- **Service worker** no longer precaches every game: 32 files (about 1.2 MB) instead of 530 (4.5 MB). `src/build/pwaShell.ts` keeps the entry chunk, its imports and lazy pages, and stops at lazy imports from `src/games/`; a cache-first runtime route caches `/assets/` files when a game is first opened. README "Offline / PWA behaviour" updated.
+- Gates: typecheck, lint, 2,916 tests in 334 files and the build pass.
+
