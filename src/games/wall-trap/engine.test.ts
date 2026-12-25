@@ -116,4 +116,17 @@ describe('wall trap', () => {
     expect(H).toBe(ROWS * CELL);
     expect(game.achievements?.length).toBe(5);
   });
+
+  it('ignores clicks that do not map to a cell', () => {
+    const s = create('normal', createRng('nan').next);
+    expect(startWall(s, Number.NaN, 4, true)).toBe(false);
+    expect(startWall(s, 2.5, 4, true)).toBe(false);
+    const tap = emptyInput();
+    tap.pointer = { ...tap.pointer, x: Number.NaN, y: Number.NaN, active: true, pressed: true };
+    update(s, 1 / 60, tap);
+    const up = emptyInput();
+    up.pointer = { ...up.pointer, x: Number.NaN, y: Number.NaN, active: true, released: true };
+    update(s, 1 / 60, up);
+    expect(building(s)).toBe(false);
+  });
 });

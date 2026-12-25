@@ -130,7 +130,8 @@ export const building = (s: State) => s.halves.some((h) => !h.done && !h.dead);
 
 /** Starts a wall at a cell, growing both ways. Returns false if it cannot start there. */
 export function startWall(s: State, cx: number, cy: number, vertical: boolean): boolean {
-  if (building(s) || solid(s, cx, cy)) return false;
+  // A click mapped from a zero-size canvas can be NaN; only whole cells on the field count.
+  if (!Number.isInteger(cx) || !Number.isInteger(cy) || building(s) || solid(s, cx, cy)) return false;
   // The start cell must be free of balls too.
   const x0 = cx * CELL;
   const y0 = cy * CELL;
@@ -148,7 +149,7 @@ export function startWall(s: State, cx: number, cy: number, vertical: boolean): 
 /** How many cells a half can cover before it meets something solid. */
 export function freeRun(s: State, h: Half): number {
   let k = 1;
-  while (!solid(s, h.cx + h.dx * k, h.cy + h.dy * k)) k++;
+  while (k <= COLS + ROWS && !solid(s, h.cx + h.dx * k, h.cy + h.dy * k)) k++;
   return k;
 }
 
@@ -322,7 +323,7 @@ export function update(s: State, dt: number, input: Input) {
     }
   }
   const p = input.pointer;
-  if (p.active && (p.type === 'mouse' || p.type === undefined) && !p.down) {
+  if (p.active && (p.type === 'mouse' || p.type === undefined) && !p.down && Number.isFinite(p.x) && Number.isFinite(p.y)) {
     s.cursorX = clamp(Math.floor(p.x / CELL), 0, COLS - 1);
     s.cursorY = clamp(Math.floor(p.y / CELL), 0, ROWS - 1);
   }
