@@ -1,0 +1,41 @@
+.cb-bid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.cb-bid strong {
+  min-width: 28px;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.cb-scores {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cb-scores caption {
+  font-weight: 700;
+  padding-bottom: 4px;
+}
+
+.cb-scores th,
+.cb-scores td {
+  padding: 3px 10px;
+  border-bottom: 1px solid var(--color-border, rgba(127, 127, 127, 0.3));
+  text-align: center;
+}
+
+.cb-scores td.neg {
+  color: var(--color-danger, #dc2626);
+}
+
+.cb-scores tr.total td,
+.cb-scores tr.total th {
+  font-weight: 700;
+  border-bottom: 0;
+}
