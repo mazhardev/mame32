@@ -13,6 +13,7 @@ import './pet.css';
 
 const AWAY_CAP = { easy: 2 * 3600, normal: 4 * 3600, hard: 8 * 3600 } as const;
 const NEED_LABEL: Record<Need, string> = { food: '🍗 Food', fun: '🎈 Fun', energy: '⚡ Energy', clean: '🫧 Clean', health: '❤️ Health' };
+const NEED_NAME: Record<Need, string> = { food: 'Food', fun: 'Fun', energy: 'Energy', clean: 'Clean', health: 'Health' };
 const BUBBLE_TIME = 15;
 const REFUSED: Record<Exclude<ActionResult, 'ok'>, string> = {
   asleep: 'Shh, they are asleep. Wake them first.',
@@ -249,7 +250,7 @@ export default function PocketPetGame() {
           {NEEDS.map((n) => (
             <div key={n} className="pp-need">
               <span>{NEED_LABEL[n]}</span>
-              <div className={`pp-bar${p[n] < 25 ? ' low' : p[n] < 50 ? ' mid' : ''}`} role="progressbar" aria-label={NEED_LABEL[n].slice(3)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p[n])}>
+              <div className={`pp-bar${p[n] < 25 ? ' low' : p[n] < 50 ? ' mid' : ''}`} role="progressbar" aria-label={NEED_NAME[n]} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p[n])}>
                 <div style={{ width: `${p[n]}%` }} />
               </div>
             </div>
