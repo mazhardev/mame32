@@ -7,14 +7,14 @@ import {
   setDailyChallengeState,
 } from '@/storage/StorageService';
 import { reportProgress } from '@/achievements/AchievementService';
-import type { DailyChallengeState, GameDefinition } from '@/types';
+import type { DailyChallengeState, GameSummary } from '@/types';
 import { lsGet, lsSet, LS_KEYS } from '@/storage/local';
 
 export interface DailyChallenge {
   id: string;
   date: string;
   gameId: string;
-  game: GameDefinition;
+  game: GameSummary;
   description: string;
   goalType: 'score' | 'win' | 'complete';
   target: number;

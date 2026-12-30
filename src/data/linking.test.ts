@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GAME_REGISTRY } from '@/games/registry';
+import { FULL_GAME_REGISTRY as GAME_REGISTRY } from '@/games/fullRegistry';
 import { categoryFaqs, categoryIntro, gameFaqs } from '@/seo/content';
 import { linkTargets, parseLinks, plainText } from '@/seo/links';
 import { CATEGORIES, getCategory } from './categories';

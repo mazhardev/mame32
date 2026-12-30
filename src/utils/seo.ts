@@ -1,6 +1,6 @@
 import { site } from '@/config/site';
 import { categoryLabel, hasComputerOpponent, isTwoPlayer } from '@/seo/content';
-import type { GameDefinition } from '@/types';
+import type { GameSummary } from '@/types';
 
 /**
  * Shared by the runtime <PageMeta> and the build-time prerenderer so the
@@ -38,7 +38,7 @@ const KIND_WORDS =
  * variants mirror real queries: "snake game", "chess vs computer",
  * "connect four 2 player".
  */
-export function gameTitle(game: GameDefinition): string {
+export function gameTitle(game: GameSummary): string {
   // "Poker vs Computer" already says who you play against.
   const namesOpponent = /\bvs\b/i.test(game.title);
   const name = KIND_WORDS.test(game.title) || namesOpponent ? game.title : `${game.title} Game`;
@@ -65,7 +65,7 @@ export function clampDescription(text: string): string {
   return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
 }
 
-export function gameDescription(game: GameDefinition): string {
+export function gameDescription(game: GameSummary): string {
   const lead = game.shortDescription.replace(/\.?$/, '.');
   return clampDescription(
     `${lead} Play ${game.title} free in your browser – no download, no sign-up, works on mobile.`,

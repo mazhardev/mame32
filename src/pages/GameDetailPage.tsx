@@ -23,10 +23,17 @@ import { getAchievementState } from '@/achievements/AchievementService';
 import type { AchievementRecord, GameProgressRecord, GameStatistics } from '@/types';
 import { formatDuration, formatNumber, formatRelative } from '@/utils/format';
 import { bugReportMailto, gameRequestMailto } from '@/utils/support';
+import { readGameDetails } from '@/hooks/gameDetails';
 
 export default function GameDetailPage() {
   const { gameId = '' } = useParams();
   const game = getGame(gameId);
+  // Suspends until the game's description, controls and instructions have loaded.
+  const details = game ? readGameDetails(game) : undefined;
+  const fullGame = useMemo(
+    () => (game && details ? { ...game, ...details } : undefined),
+    [game, details],
+  );
   const [stats, setStats] = useState<GameStatistics | null>(null);
   const [achievements, setAchievements] = useState<AchievementRecord[]>([]);
   const [progress, setProgress] = useState<GameProgressRecord | null>(null);
@@ -53,7 +60,7 @@ export default function GameDetailPage() {
     return subscribe('*', load);
   }, [game]);
 
-  if (!game) {
+  if (!game || !fullGame) {
     return (
       <div className="container">
         <PageMeta title="Game not found" noindex />
@@ -92,7 +99,7 @@ export default function GameDetailPage() {
       <div className="detail-layout">
         <div className="stack">
           {game.status === 'available' ? (
-            <GameShell game={game} />
+            <GameShell game={fullGame} />
           ) : (
             <div className="empty-state">
               <div className="emoji">🚧</div>
@@ -120,7 +127,7 @@ export default function GameDetailPage() {
             </div>
 
             <p className="muted small">
-              <RichText text={game.fullDescription} />
+              <RichText text={fullGame.fullDescription} />
             </p>
             {hub && (
               <p className="small" style={{ marginTop: 8 }}>
@@ -139,34 +146,34 @@ export default function GameDetailPage() {
             <hr className="divider" />
 
             <h3 style={{ fontSize: '0.95rem', marginBottom: 8 }}>Objective</h3>
-            <p className="small muted">{game.instructions.objective}</p>
+            <p className="small muted">{fullGame.instructions.objective}</p>
 
             <h3 style={{ fontSize: '0.95rem', margin: '16px 0 8px' }}>Steps</h3>
             <ul className="instructions-list">
-              {game.instructions.howToPlay.map((step, i) => (
+              {fullGame.instructions.howToPlay.map((step, i) => (
                 <li key={i}>{step}</li>
               ))}
             </ul>
 
-            {game.instructions.scoring && (
+            {fullGame.instructions.scoring && (
               <>
                 <h3 style={{ fontSize: '0.95rem', margin: '16px 0 8px' }}>Scoring</h3>
-                <p className="small muted">{game.instructions.scoring}</p>
+                <p className="small muted">{fullGame.instructions.scoring}</p>
               </>
             )}
 
-            {game.instructions.difficultyNotes && (
+            {fullGame.instructions.difficultyNotes && (
               <>
                 <h3 style={{ fontSize: '0.95rem', margin: '16px 0 8px' }}>Difficulty</h3>
-                <p className="small muted">{game.instructions.difficultyNotes}</p>
+                <p className="small muted">{fullGame.instructions.difficultyNotes}</p>
               </>
             )}
 
-            {game.instructions.tips && game.instructions.tips.length > 0 && (
+            {fullGame.instructions.tips && fullGame.instructions.tips.length > 0 && (
               <>
                 <h3 style={{ fontSize: '0.95rem', margin: '16px 0 8px' }}>Tips</h3>
                 <ul className="instructions-list">
-                  {game.instructions.tips.map((tip, i) => (
+                  {fullGame.instructions.tips.map((tip, i) => (
                     <li key={i}>{tip}</li>
                   ))}
                 </ul>
@@ -176,7 +183,7 @@ export default function GameDetailPage() {
 
           {game.status === 'available' && (
             <FaqSection
-              faqs={gameFaqs(game, {
+              faqs={gameFaqs(fullGame, {
                 games: related,
                 hub: hub && { slug: hub.slug, name: hub.name },
               })}
@@ -187,37 +194,37 @@ export default function GameDetailPage() {
         <aside className="stack" style={{ gap: 'var(--space-4)' }}>
           <section className="card card-tight">
             <h2 style={{ fontSize: '1rem', marginBottom: 10 }}>Controls</h2>
-            {game.controls.keyboard && game.controls.keyboard.length > 0 && (
+            {fullGame.controls.keyboard && fullGame.controls.keyboard.length > 0 && (
               <div style={{ marginBottom: 10 }}>
                 <div className="tiny faint" style={{ marginBottom: 5 }}>
                   KEYBOARD
                 </div>
                 <ul className="instructions-list">
-                  {game.controls.keyboard.map((c, i) => (
+                  {fullGame.controls.keyboard.map((c, i) => (
                     <li key={i}>{c}</li>
                   ))}
                 </ul>
               </div>
             )}
-            {game.controls.mouse && game.controls.mouse.length > 0 && (
+            {fullGame.controls.mouse && fullGame.controls.mouse.length > 0 && (
               <div style={{ marginBottom: 10 }}>
                 <div className="tiny faint" style={{ marginBottom: 5 }}>
                   MOUSE
                 </div>
                 <ul className="instructions-list">
-                  {game.controls.mouse.map((c, i) => (
+                  {fullGame.controls.mouse.map((c, i) => (
                     <li key={i}>{c}</li>
                   ))}
                 </ul>
               </div>
             )}
-            {game.controls.touch && game.controls.touch.length > 0 && (
+            {fullGame.controls.touch && fullGame.controls.touch.length > 0 && (
               <div>
                 <div className="tiny faint" style={{ marginBottom: 5 }}>
                   TOUCH
                 </div>
                 <ul className="instructions-list">
-                  {game.controls.touch.map((c, i) => (
+                  {fullGame.controls.touch.map((c, i) => (
                     <li key={i}>{c}</li>
                   ))}
                 </ul>

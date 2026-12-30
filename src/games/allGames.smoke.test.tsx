@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { GameShell } from '@/components/game/GameShell';
-import { GAME_REGISTRY } from './registry';
+import { FULL_GAME_REGISTRY as GAME_REGISTRY } from './fullRegistry';
 import { PLANNED_GAMES } from '@/data/plannedGames';
 
 vi.mock('@/services/audio', () => ({

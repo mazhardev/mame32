@@ -4,6 +4,7 @@ import { PageMeta } from '@/components/PageMeta';
 import { GameCard } from '@/components/GameCard';
 import { CATEGORIES } from '@/data/categories';
 import { filterGames, getGames, sortGames } from '@/data/gameCatalog';
+import { useSearchDescriptions } from '@/hooks/useSearchDescriptions';
 import type { GameFilters, SortKey } from '@/data/gameCatalog';
 import { getAllStats, getFavorites, getRecentGames, subscribe } from '@/storage/StorageService';
 import type { Difficulty, GameCategory } from '@/types';
@@ -87,10 +88,13 @@ export default function AllGamesPage() {
     [query, categories, difficulties, availableOnly, toggles],
   );
 
+  const descriptionsReady = useSearchDescriptions(query.trim() !== '');
+
   const games = useMemo(() => {
     const filtered = filterGames(getGames(), filters, favorites);
     return sortGames(filtered, sort, { favorites, recent: recentMap, playCounts });
-  }, [filters, favorites, sort, recentMap, playCounts]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run once descriptions arrive
+  }, [filters, favorites, sort, recentMap, playCounts, descriptionsReady]);
 
   const toggleCategory = (id: GameCategory) =>
     setCategories((list) => (list.includes(id) ? list.filter((c) => c !== id) : [...list, id]));

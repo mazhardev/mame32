@@ -1,13 +1,13 @@
 import { memo, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { GameDefinition } from '@/types';
+import type { GameSummary } from '@/types';
 import { categoryName, getCategory } from '@/data/categories';
 import { getBestHighScore, isFavorite, subscribe, toggleFavorite } from '@/storage/StorageService';
 import { playSound } from '@/services/audio';
 import { formatNumber } from '@/utils/format';
 
 interface Props {
-  game: GameDefinition;
+  game: GameSummary;
   showBest?: boolean;
   subtitle?: string;
 }

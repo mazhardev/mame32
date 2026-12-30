@@ -6,12 +6,18 @@ import { ToastProvider } from './ToastProvider';
 import { Loader } from '@/components/Loader';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import HomePage from '@/pages/HomePage';
+import { preloadGameDetails } from '@/hooks/gameDetails';
 
 const AllGamesPage = lazy(() => import('@/pages/AllGamesPage'));
 const CategoriesPage = lazy(() => import('@/pages/CategoriesPage'));
 const CategoryPage = lazy(() => import('@/pages/CategoryPage'));
 const CollectionPage = lazy(() => import('@/pages/CollectionPage'));
-const GameDetailPage = lazy(() => import('@/pages/GameDetailPage'));
+const GameDetailPage = lazy(() => {
+  // Fetch the game's description and instructions alongside the page's code.
+  const gameId = /^\/games\/([^/]+)/.exec(window.location.pathname)?.[1];
+  if (gameId) preloadGameDetails(decodeURIComponent(gameId));
+  return import('@/pages/GameDetailPage');
+});
 const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'));
 const AchievementsPage = lazy(() => import('@/pages/AchievementsPage'));
 const StatisticsPage = lazy(() => import('@/pages/StatisticsPage'));

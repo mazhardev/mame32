@@ -1,4 +1,4 @@
-import { GAME_REGISTRY } from '@/games/registry';
+import { FULL_GAME_REGISTRY as GAME_REGISTRY } from '@/games/fullRegistry';
 import { gameFaqs, homeFaqs, isTwoPlayer } from '@/seo/content';
 import { collectionTitle } from '@/utils/seo';
 import {

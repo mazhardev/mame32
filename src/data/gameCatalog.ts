@@ -1,4 +1,4 @@
-import type { Difficulty, GameCategory, GameDefinition } from '@/types';
+import type { Difficulty, GameCategory, GameSummary } from '@/types';
 import { GAME_REGISTRY } from '@/games/registry';
 import { PLANNED_GAMES } from './plannedGames';
 import { getCategory } from './categories';
@@ -9,7 +9,7 @@ import { plainText } from '@/seo/links';
 const implementedIds = new Set(GAME_REGISTRY.map((g) => g.id));
 
 /** A planned entry is superseded as soon as the real game is registered. */
-const ALL_GAMES: GameDefinition[] = [
+const ALL_GAMES: GameSummary[] = [
   ...GAME_REGISTRY,
   ...PLANNED_GAMES.filter((g) => !implementedIds.has(g.id)),
 ];
@@ -20,19 +20,19 @@ if (import.meta.env.DEV && byId.size !== ALL_GAMES.length) {
   console.warn('[catalog] duplicate game ids detected');
 }
 
-export function getGames(): GameDefinition[] {
+export function getGames(): GameSummary[] {
   return ALL_GAMES;
 }
 
-export function getPlayableGames(): GameDefinition[] {
+export function getPlayableGames(): GameSummary[] {
   return GAME_REGISTRY;
 }
 
-export function getGame(id: string): GameDefinition | undefined {
+export function getGame(id: string): GameSummary | undefined {
   return byId.get(id);
 }
 
-export function getGamesByCategory(category: GameCategory, playableOnly = false): GameDefinition[] {
+export function getGamesByCategory(category: GameCategory, playableOnly = false): GameSummary[] {
   return (playableOnly ? GAME_REGISTRY : ALL_GAMES).filter((g) => g.category === category);
 }
 
@@ -76,16 +76,46 @@ export interface SortContext {
 const DIFFICULTY_ORDER: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
 
 /**
+ * Long descriptions, for search. They are not in the main bundle: the search
+ * box and the games page load them on first use (loadSearchDescriptions) and
+ * search titles, short descriptions, tags and categories until then.
+ */
+let descriptions: Record<string, string> | null = null;
+let descriptionsLoading: Promise<void> | null = null;
+
+export function searchDescriptionsLoaded(): boolean {
+  return descriptions !== null;
+}
+
+export function loadSearchDescriptions(): Promise<void> {
+  descriptionsLoading ??= import('virtual:game-descriptions').then(
+    (mod) => {
+      descriptions = mod.default;
+    },
+    () => {
+      descriptionsLoading = null;
+    },
+  );
+  return descriptionsLoading;
+}
+
+function longDescription(game: GameSummary): string {
+  // Planned entries are not split and still carry their description.
+  const own = (game as { fullDescription?: string }).fullDescription;
+  return own ?? descriptions?.[game.id] ?? '';
+}
+
+/**
  * Client-side search across title, descriptions, tags and category name.
  * Words are matched independently so "cricket bat" finds "Cricket Batting".
  */
-function matchesQuery(game: GameDefinition, query: string): boolean {
+function matchesQuery(game: GameSummary, query: string): boolean {
   const q = query.trim().toLowerCase();
   if (!q) return true;
   const haystack = [
     game.title,
     game.shortDescription,
-    plainText(game.fullDescription),
+    plainText(longDescription(game)),
     game.category,
     ...game.tags,
   ]
@@ -95,10 +125,10 @@ function matchesQuery(game: GameDefinition, query: string): boolean {
 }
 
 export function filterGames(
-  games: GameDefinition[],
+  games: GameSummary[],
   filters: GameFilters,
   favorites: string[] = [],
-): GameDefinition[] {
+): GameSummary[] {
   return games.filter((game) => {
     if (filters.availableOnly && game.status !== 'available') return false;
     if (filters.query && !matchesQuery(game, filters.query)) return false;
@@ -115,12 +145,12 @@ export function filterGames(
 }
 
 export function sortGames(
-  games: GameDefinition[],
+  games: GameSummary[],
   key: SortKey,
   ctx: SortContext,
-): GameDefinition[] {
+): GameSummary[] {
   const list = games.slice();
-  const alpha = (a: GameDefinition, b: GameDefinition) => a.title.localeCompare(b.title);
+  const alpha = (a: GameSummary, b: GameSummary) => a.title.localeCompare(b.title);
   switch (key) {
     case 'recent':
       return list.sort((a, b) => (ctx.recent[b.id] ?? 0) - (ctx.recent[a.id] ?? 0) || alpha(a, b));
@@ -147,10 +177,10 @@ export function sortGames(
 }
 
 /** Simple relevance-ranked search used by the header search box. */
-export function searchGames(query: string, limit = 8): GameDefinition[] {
+export function searchGames(query: string, limit = 8): GameSummary[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
-  const scored: { game: GameDefinition; score: number }[] = [];
+  const scored: { game: GameSummary; score: number }[] = [];
   for (const game of ALL_GAMES) {
     if (!matchesQuery(game, q)) continue;
     const title = game.title.toLowerCase();
@@ -182,11 +212,11 @@ function stableHash(text: string): number {
   return h >>> 0;
 }
 
-function sharedTags(a: GameDefinition, b: GameDefinition): number {
+function sharedTags(a: GameSummary, b: GameSummary): number {
   return a.tags.filter((t) => b.tags.includes(t)).length;
 }
 
-let relatedIndex: Map<string, GameDefinition[]> | undefined;
+let relatedIndex: Map<string, GameSummary[]> | undefined;
 
 /**
  * Related games for every playable game, built once for the whole catalog.
@@ -198,35 +228,35 @@ let relatedIndex: Map<string, GameDefinition[]> | undefined;
  * linked from many pages loses ties to one that is linked from few, and a
  * last pass gives every game at least MIN_INBOUND_RELATED inbound links.
  */
-function buildRelatedIndex(): Map<string, GameDefinition[]> {
+function buildRelatedIndex(): Map<string, GameSummary[]> {
   const games = [...GAME_REGISTRY.filter((g) => g.status === 'available')].sort((a, b) => a.id.localeCompare(b.id));
   const playable = new Set(games.map((g) => g.id));
   const hubsList = new Map(games.map((g) => [g.id, topicsForGame(g.id, MIN_HUB_SIZE, (id) => playable.has(id))]));
   const hubOf = new Map(games.map((g) => [g.id, hubsList.get(g.id)?.[0]?.slug]));
   const hubsOf = new Map(games.map((g) => [g.id, new Set((hubsList.get(g.id) ?? []).map((t) => t.slug))]));
   const inbound = new Map(games.map((g) => [g.id, 0]));
-  const picks = new Map<string, GameDefinition[]>();
+  const picks = new Map<string, GameSummary[]>();
   const explicitOf = new Map<string, Set<string>>();
 
-  const sameHub = (a: GameDefinition, b: GameDefinition) =>
+  const sameHub = (a: GameSummary, b: GameSummary) =>
     [...(hubsOf.get(a.id) ?? [])].some((slug) => hubsOf.get(b.id)?.has(slug));
-  const inside = (g: GameDefinition, o: GameDefinition) =>
+  const inside = (g: GameSummary, o: GameSummary) =>
     (hubOf.get(g.id) && hubOf.get(g.id) === hubOf.get(o.id) ? 100 : sameHub(g, o) ? 60 : 0) +
     (o.category === g.category ? 30 : 0) +
     4 * Math.min(sharedTags(g, o), 4);
-  const outside = (g: GameDefinition, o: GameDefinition) =>
+  const outside = (g: GameSummary, o: GameSummary) =>
     (sameHub(g, o) ? 60 : 0) +
     6 * Math.min(sharedTags(g, o), 4) +
     (getCategory(g.category).related.includes(o.category) ? 6 : 0);
-  const rank = (g: GameDefinition, list: GameDefinition[], score: (o: GameDefinition) => number) =>
+  const rank = (g: GameSummary, list: GameSummary[], score: (o: GameSummary) => number) =>
     list
       .map((o) => ({ o, v: score(o) - 3 * (inbound.get(o.id) ?? 0), h: stableHash(`${g.id}>${o.id}`) }))
       .sort((a, b) => b.v - a.v || a.h - b.h)
       .map((x) => x.o);
 
   for (const g of games) {
-    const chosen: GameDefinition[] = [];
-    const take = (o: GameDefinition) => {
+    const chosen: GameSummary[] = [];
+    const take = (o: GameSummary) => {
       chosen.push(o);
       inbound.set(o.id, (inbound.get(o.id) ?? 0) + 1);
     };
@@ -281,7 +311,7 @@ export function relatedInboundCounts(): Map<string, number> {
   return counts;
 }
 
-export function getRelatedGames(game: GameDefinition, limit = RELATED_SLOTS): GameDefinition[] {
+export function getRelatedGames(game: GameSummary, limit = RELATED_SLOTS): GameSummary[] {
   relatedIndex ??= buildRelatedIndex();
   const indexed = relatedIndex.get(game.id);
   if (indexed) return indexed.slice(0, limit);
@@ -296,7 +326,7 @@ export function getRelatedGames(game: GameDefinition, limit = RELATED_SLOTS): Ga
     .map((c) => c.g);
 }
 
-export function getFeaturedGames(limit = 8): GameDefinition[] {
+export function getFeaturedGames(limit = 8): GameSummary[] {
   const featured = GAME_REGISTRY.filter((g) => g.tags.includes('featured'));
   const rest = GAME_REGISTRY.filter((g) => !g.tags.includes('featured'));
   return [...featured, ...rest].slice(0, limit);
@@ -389,10 +419,10 @@ export const NEWEST_GAME_IDS = [
   'hungry-hole',
 ];
 
-export function getNewGames(limit = 8): GameDefinition[] {
+export function getNewGames(limit = 8): GameSummary[] {
   const byId = new Map(GAME_REGISTRY.map((g) => [g.id, g]));
   return NEWEST_GAME_IDS.map((id) => byId.get(id))
-    .filter((g): g is GameDefinition => !!g)
+    .filter((g): g is GameSummary => !!g)
     .slice(0, limit);
 }
 

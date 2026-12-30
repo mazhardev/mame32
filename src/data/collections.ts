@@ -1,4 +1,4 @@
-import type { GameCategory, GameDefinition } from '@/types';
+import type { GameCategory, GameSummary } from '@/types';
 import { hasComputerOpponent, isTwoPlayer, type Faq } from '@/seo/content';
 import { CLUSTERS } from './clusters';
 import { FEATURED_TOPICS, MIN_HUB_SIZE } from './topicIndex';
@@ -29,7 +29,7 @@ export interface CollectionMeta {
   /** Visible introduction, one string per paragraph. */
   intro: string[];
   faqs: Faq[];
-  includes: (game: GameDefinition) => boolean;
+  includes: (game: GameSummary) => boolean;
   /** Cluster hubs: the category this topic belongs to. */
   parent?: GameCategory;
   /** Cluster hubs: their games, in the order the hub lists them. */
@@ -38,7 +38,7 @@ export interface CollectionMeta {
   related?: string[];
 }
 
-const hasTag = (game: GameDefinition, ...tags: string[]) => tags.some((t) => game.tags.includes(t));
+const hasTag = (game: GameSummary, ...tags: string[]) => tags.some((t) => game.tags.includes(t));
 
 /** A collection needs this many games before it is linked or indexed. */
 export const MIN_COLLECTION_SIZE = MIN_HUB_SIZE;
@@ -300,7 +300,7 @@ export function getCollection(slug: string): CollectionMeta | undefined {
   return bySlug.get(slug);
 }
 
-export function collectionGames(collection: CollectionMeta, games: GameDefinition[]): GameDefinition[] {
+export function collectionGames(collection: CollectionMeta, games: GameSummary[]): GameSummary[] {
   const playable = games.filter((g) => g.status === 'available' && collection.includes(g));
   if (!collection.ids) return playable;
   // Cluster hubs list their games in a hand-picked order.
@@ -309,17 +309,17 @@ export function collectionGames(collection: CollectionMeta, games: GameDefinitio
 }
 
 /** Collections big enough to link to and index. */
-export function activeCollections(games: GameDefinition[]): CollectionMeta[] {
+export function activeCollections(games: GameSummary[]): CollectionMeta[] {
   return COLLECTIONS.filter((c) => collectionGames(c, games).length >= MIN_COLLECTION_SIZE);
 }
 
 /** Active topic hubs, optionally only those under one category. */
-export function activeClusters(games: GameDefinition[], parent?: GameCategory): CollectionMeta[] {
+export function activeClusters(games: GameSummary[], parent?: GameCategory): CollectionMeta[] {
   return activeCollections(games).filter((c) => c.kind === 'cluster' && (!parent || c.parent === parent));
 }
 
 /** The topic hub a game page names as its parent: the first active hub that lists it. */
-export function primaryHub(game: GameDefinition, games: GameDefinition[]): CollectionMeta | undefined {
+export function primaryHub(game: GameSummary, games: GameSummary[]): CollectionMeta | undefined {
   return activeClusters(games).find((c) => c.includes(game));
 }
 
@@ -328,7 +328,7 @@ export function primaryHub(game: GameDefinition, games: GameDefinition[]): Colle
  * topic hub first, then other hubs and the ways it can be played. Mobile and
  * offline hold nearly every game, so linking them from each page adds nothing.
  */
-export function collectionsForGame(game: GameDefinition, games: GameDefinition[]): CollectionMeta[] {
+export function collectionsForGame(game: GameSummary, games: GameSummary[]): CollectionMeta[] {
   const hub = primaryHub(game, games);
   const rest = activeCollections(games).filter((c) => c.kind !== 'feature' && c !== hub && c.includes(game));
   return hub ? [hub, ...rest] : rest;
@@ -338,7 +338,7 @@ export function collectionsForGame(game: GameDefinition, games: GameDefinition[]
  * Hubs to link from a category page: the topic hubs under it, then the two
  * ways-to-play collections that hold the most of its games.
  */
-export function collectionsForCategory(category: GameCategory, games: GameDefinition[]): CollectionMeta[] {
+export function collectionsForCategory(category: GameCategory, games: GameSummary[]): CollectionMeta[] {
   const inCategory = games.filter((g) => g.category === category);
   const intents = activeCollections(games)
     .filter((c) => c.kind === 'intent')
@@ -351,7 +351,7 @@ export function collectionsForCategory(category: GameCategory, games: GameDefini
 }
 
 /** Hubs to show beside a hub page: its own picks, then hubs under the same category. */
-export function relatedCollections(collection: CollectionMeta, games: GameDefinition[], limit = 4): CollectionMeta[] {
+export function relatedCollections(collection: CollectionMeta, games: GameSummary[], limit = 4): CollectionMeta[] {
   const active = activeCollections(games).filter((c) => c.slug !== collection.slug && c.kind !== 'feature');
   const picked = (collection.related ?? [])
     .map((slug) => active.find((c) => c.slug === slug))
@@ -362,7 +362,7 @@ export function relatedCollections(collection: CollectionMeta, games: GameDefini
   return [...picked, ...siblings].slice(0, limit);
 }
 
-export function featuredTopics(games: GameDefinition[], limit = FEATURED_TOPICS.length): CollectionMeta[] {
+export function featuredTopics(games: GameSummary[], limit = FEATURED_TOPICS.length): CollectionMeta[] {
   const active = activeClusters(games);
   return FEATURED_TOPICS.map((slug) => active.find((c) => c.slug === slug))
     .filter((c): c is CollectionMeta => !!c)
@@ -370,7 +370,7 @@ export function featuredTopics(games: GameDefinition[], limit = FEATURED_TOPICS.
 }
 
 /** Ways-to-play collections (not topic hubs), for site-wide lists. */
-export function playCollections(games: GameDefinition[]): CollectionMeta[] {
+export function playCollections(games: GameSummary[]): CollectionMeta[] {
   return activeCollections(games).filter((c) => c.kind !== 'cluster');
 }
 

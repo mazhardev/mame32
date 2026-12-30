@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import type { SoundName } from '@/services/audio';
-import type { DifficultySetting, GameDefinition } from '@/types';
+import type { DifficultySetting, GameSummary } from '@/types';
 
 export interface GameOverPayload {
   /** Headline shown on the result screen. */
@@ -21,7 +21,7 @@ export interface GameOverPayload {
 }
 
 export interface GameShellApi {
-  game: GameDefinition;
+  game: GameSummary;
   paused: boolean;
   setPaused: (paused: boolean) => void;
   togglePause: () => void;

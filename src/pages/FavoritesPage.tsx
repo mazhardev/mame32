@@ -4,17 +4,17 @@ import { PageMeta } from '@/components/PageMeta';
 import { GameCard } from '@/components/GameCard';
 import { getFavorites, subscribe } from '@/storage/StorageService';
 import { getGame } from '@/data/gameCatalog';
-import type { GameDefinition } from '@/types';
+import type { GameSummary } from '@/types';
 
 export default function FavoritesPage() {
-  const [games, setGames] = useState<GameDefinition[]>([]);
+  const [games, setGames] = useState<GameSummary[]>([]);
 
   useEffect(() => {
     const load = () =>
       setGames(
         getFavorites()
           .map((id) => getGame(id))
-          .filter((g): g is GameDefinition => !!g),
+          .filter((g): g is GameSummary => !!g),
       );
     load();
     return subscribe('favorites', load);
