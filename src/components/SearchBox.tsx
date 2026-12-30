@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { searchGames } from '@/data/gameCatalog';
 import { categoryName } from '@/data/categories';
+import { useSearchDescriptions } from '@/hooks/useSearchDescriptions';
 
 interface Props {
   placeholder?: string;
@@ -16,7 +17,9 @@ export function SearchBox({ placeholder = 'Search games…', autoFocus, onNaviga
   const wrapRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  const results = useMemo(() => searchGames(query, 8), [query]);
+  const descriptionsReady = useSearchDescriptions(query.trim() !== '');
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run once descriptions arrive
+  const results = useMemo(() => searchGames(query, 8), [query, descriptionsReady]);
 
   useEffect(() => setHighlight(0), [query]);
 

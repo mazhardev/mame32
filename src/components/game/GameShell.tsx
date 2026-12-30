@@ -1,6 +1,6 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import type { DifficultySetting, GameDefinition } from '@/types';
+import type { DifficultySetting, GameDetails, GameSummary } from '@/types';
 import { GameShellContext } from '@/game-engine/context';
 import type { GameOverPayload, GameShellApi } from '@/game-engine/context';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -31,7 +31,8 @@ import { reportRoundForChallenge } from '@/services/dailyChallenge';
 import { formatClock, formatNumber } from '@/utils/format';
 
 interface Props {
-  game: GameDefinition;
+  /** The game with its instructions and controls, for the help screen. */
+  game: GameSummary & GameDetails;
 }
 
 const DIFFICULTY_LABEL: Record<DifficultySetting, string> = {

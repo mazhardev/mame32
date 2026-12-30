@@ -1,6 +1,6 @@
 import { site } from '@/config/site';
 import type { CategoryMeta } from '@/data/categories';
-import type { GameDefinition } from '@/types';
+import type { GameDetails, GameSummary } from '@/types';
 
 /**
  * Search copy rendered both by the React pages and by the build-time
@@ -13,7 +13,7 @@ export interface Faq {
   a: string;
 }
 
-export function isTwoPlayer(game: GameDefinition): boolean {
+export function isTwoPlayer(game: GameSummary): boolean {
   return (
     game.multiplayer === 'local-multiplayer' ||
     game.tags.includes('two player') ||
@@ -21,11 +21,11 @@ export function isTwoPlayer(game: GameDefinition): boolean {
   );
 }
 
-export function hasComputerOpponent(game: GameDefinition): boolean {
+export function hasComputerOpponent(game: GameSummary): boolean {
   return game.multiplayer === 'vs-ai' || game.tags.includes('ai');
 }
 
-export function playersLabel(game: GameDefinition): string {
+export function playersLabel(game: GameSummary): string {
   const two = isTwoPlayer(game);
   const ai = hasComputerOpponent(game);
   if (two && ai) return '1 player vs computer, or 2 players on one device';
@@ -74,14 +74,14 @@ export function homeFaqs(gameCount: number): Faq[] {
 
 /** Games and a topic hub to suggest in a game's "What games are like…" answer. */
 export interface MoreLikeThis {
-  games: Pick<GameDefinition, 'id' | 'title'>[];
+  games: Pick<GameSummary, 'id' | 'title'>[];
   hub?: { slug: string; name: string };
 }
 
 export { hubLinkText } from '@/data/topicIndex';
 import { hubLinkText } from '@/data/topicIndex';
 
-export function gameFaqs(game: GameDefinition, more?: MoreLikeThis): Faq[] {
+export function gameFaqs(game: GameSummary & GameDetails, more?: MoreLikeThis): Faq[] {
   const t = game.title;
   const faqs: Faq[] = [
     {
@@ -196,7 +196,7 @@ export function categoryIntro(category: CategoryMeta): string[] {
   return CATEGORY_INTROS[category.id] ?? [category.description];
 }
 
-export function categoryFaqs(category: CategoryMeta, games: GameDefinition[]): Faq[] {
+export function categoryFaqs(category: CategoryMeta, games: GameSummary[]): Faq[] {
   const label = categoryLabel(category).toLowerCase();
   const examples = games
     .slice(0, 5)

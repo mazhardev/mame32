@@ -82,6 +82,18 @@ export interface GameDefinition {
   related?: string[];
 }
 
+/** The long text of a game: its page shows it, the rest of the site does not need it. */
+export type GameDetailField = 'fullDescription' | 'controls' | 'instructions';
+
+/**
+ * A game as the catalog, cards, search and game shell see it. The registry
+ * keeps the detail fields out of the main bundle; load them with
+ * loadGameDetails() from src/games/registry.ts.
+ */
+export type GameSummary = Omit<GameDefinition, GameDetailField>;
+
+export type GameDetails = Pick<GameDefinition, GameDetailField>;
+
 export interface GameComponentProps {
   gameId: string;
 }

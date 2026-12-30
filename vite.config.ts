@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { gameSummaryPlugin } from './src/build/gameSummary';
 import path from 'node:path';
 import { shellFiles, shouldPrecache } from './src/build/pwaShell';
 import type { BundleItem } from './src/build/pwaShell';
@@ -41,6 +42,7 @@ export default defineConfig({
   // Served from the domain root (gamesplayland.online) with real paths.
   base: '/',
   plugins: [
+    gameSummaryPlugin(path.resolve(__dirname, 'src/games')),
     react(),
     captureShell,
     VitePWA({

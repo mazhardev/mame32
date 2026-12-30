@@ -26,17 +26,17 @@ import {
 } from '@/storage/StorageService';
 import { getCompletionPercent } from '@/achievements/AchievementService';
 import { getChallengeState, getTodaysChallenge } from '@/services/dailyChallenge';
-import type { GameDefinition, GameProgressRecord } from '@/types';
+import type { GameSummary, GameProgressRecord } from '@/types';
 import { formatNumber, formatRelative } from '@/utils/format';
 
-function useRecentGames(): GameDefinition[] {
+function useRecentGames(): GameSummary[] {
   const [ids, setIds] = useState(() => getRecentGames());
   useEffect(() => subscribe('recent', () => setIds(getRecentGames())), []);
   return useMemo(
     () =>
       ids
         .map((e) => getGame(e.gameId))
-        .filter((g): g is GameDefinition => !!g && g.status === 'available')
+        .filter((g): g is GameSummary => !!g && g.status === 'available')
         .slice(0, 12),
     [ids],
   );
@@ -50,9 +50,9 @@ export default function HomePage() {
   const counts = useMemo(() => countByCategory(), []);
   const challenge = useMemo(() => getTodaysChallenge(), []);
 
-  const [favorites, setFavorites] = useState<GameDefinition[]>([]);
+  const [favorites, setFavorites] = useState<GameSummary[]>([]);
   const [progress, setProgress] = useState<GameProgressRecord[]>([]);
-  const [popular, setPopular] = useState<GameDefinition[]>([]);
+  const [popular, setPopular] = useState<GameSummary[]>([]);
   const [achievementPercent, setAchievementPercent] = useState(0);
   const [profile, setProfile] = useState(() => getProfile());
 
@@ -63,7 +63,7 @@ export default function HomePage() {
       setFavorites(
         getFavorites()
           .map((id) => getGame(id))
-          .filter((g): g is GameDefinition => !!g)
+          .filter((g): g is GameSummary => !!g)
           .slice(0, 6),
       );
       void getAllProgress().then((rows) =>
@@ -74,7 +74,7 @@ export default function HomePage() {
           .filter((r) => r.gamesStarted > 0)
           .sort((a, b) => b.gamesStarted - a.gamesStarted)
           .map((r) => getGame(r.gameId))
-          .filter((g): g is GameDefinition => !!g && g.status === 'available')
+          .filter((g): g is GameSummary => !!g && g.status === 'available')
           .slice(0, 6);
         setPopular(sorted);
       });

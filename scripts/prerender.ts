@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from '../src/config/site';
-import { GAME_REGISTRY } from '../src/games/registry';
+import { FULL_GAME_REGISTRY } from '../src/games/fullRegistry';
 import { CATEGORIES, getCategory } from '../src/data/categories';
 import { PLANNED_GAMES } from '../src/data/plannedGames';
 import {
@@ -72,7 +72,7 @@ function shareImage(kind: OgImageKind, slug: string): string | undefined {
   return existsSync(resolve(dist, `.${path}`)) ? `${site.siteUrl}${path}` : undefined;
 }
 
-const games = [...GAME_REGISTRY].sort((a, b) => a.title.localeCompare(b.title));
+const games = [...FULL_GAME_REGISTRY].sort((a, b) => a.title.localeCompare(b.title));
 const implementedIds = new Set(games.map((g) => g.id));
 const planned = PLANNED_GAMES.filter((g) => !implementedIds.has(g.id));
 const collections = activeCollections(games);
